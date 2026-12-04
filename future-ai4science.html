@@ -1,0 +1,700 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>AI4Math 的未来与 AI4Science</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #f5f6f3;
+        --surface: #ffffff;
+        --surface-2: #eef1ec;
+        --ink: #1b201c;
+        --ink-2: #454e47;
+        --muted: #6b756c;
+        --line: #d9ded6;
+        --accent: #145c46;
+        --accent-soft: #e2efe8;
+        --warn: #a03d21;
+        --warn-soft: #f7e8e1;
+        --gold: #8a6d1f;
+        --gold-soft: #f3ecd4;
+        --radius: 10px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #12150f;
+          --surface: #1b1f19;
+          --surface-2: #232820;
+          --ink: #e9ede6;
+          --ink-2: #c3cbc0;
+          --muted: #93a091;
+          --line: #333a30;
+          --accent: #63c49c;
+          --accent-soft: #1e3329;
+          --warn: #e08a6a;
+          --warn-soft: #3a241b;
+          --gold: #d3b45e;
+          --gold-soft: #332d18;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Noto Sans SC", -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+        font-size: 16px;
+        line-height: 1.75;
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px 72px; }
+      a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+      a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+      /* ---------- lead ---------- */
+      .lead { padding: 40px 0 8px; }
+      .lead .date { font-family: "IBM Plex Mono", monospace; font-size: 13px; color: var(--muted); letter-spacing: .04em; }
+      h1 {
+        font-family: "Noto Serif SC", serif; font-weight: 900;
+        font-size: clamp(30px, 6vw, 44px); line-height: 1.25; margin: 10px 0 14px;
+      }
+      .verdict {
+        font-size: 18px; line-height: 1.8; color: var(--ink-2);
+        border-left: 3px solid var(--accent); padding: 4px 0 4px 16px; margin: 18px 0 6px;
+      }
+      .verdict strong { color: var(--ink); }
+
+      /* ---------- toc ---------- */
+      nav.toc { margin: 26px 0 4px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 18px; }
+      nav.toc p { margin: 0 0 6px; font-size: 13px; font-weight: 700; color: var(--muted); letter-spacing: .08em; }
+      nav.toc ol { margin: 0; padding-left: 20px; }
+      nav.toc li { margin: 2px 0; }
+      nav.toc a { display: inline-block; padding: 4px 2px; min-height: 32px; line-height: 24px; color: var(--ink); text-decoration: none; }
+      nav.toc a:hover { color: var(--accent); text-decoration: underline; }
+
+      /* ---------- sections ---------- */
+      section { margin-top: 52px; }
+      .sec-head { display: flex; align-items: baseline; gap: 12px; border-bottom: 2px solid var(--ink); padding-bottom: 8px; margin-bottom: 18px; }
+      .sec-num { font-family: "IBM Plex Mono", monospace; font-size: 14px; color: var(--accent); font-weight: 500; }
+      h2 { font-family: "Noto Serif SC", serif; font-weight: 700; font-size: clamp(22px, 4.5vw, 28px); line-height: 1.35; margin: 0; }
+      h3 { font-family: "Noto Serif SC", serif; font-size: 19px; font-weight: 700; margin: 30px 0 8px; }
+      p { margin: 10px 0; }
+      .lede { font-size: 17px; color: var(--ink-2); }
+      .lede strong, p strong { color: var(--ink); }
+      .src { font-size: 13px; color: var(--muted); }
+      .src a { color: var(--muted); }
+      .mono { font-family: "IBM Plex Mono", monospace; font-size: .92em; }
+
+      /* ---------- evidence rows ---------- */
+      .ev { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 16px 0; }
+      @media (max-width: 640px) { .ev { grid-template-columns: 1fr; } }
+      .ev-col { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; }
+      .ev-col h4 { margin: 0 0 10px; font-size: 15px; font-weight: 700; }
+      .ev-col.for h4 { color: var(--accent); }
+      .ev-col.against h4 { color: var(--warn); }
+      .ev-col ul { margin: 0; padding-left: 18px; }
+      .ev-col li { margin: 10px 0; font-size: 14.5px; line-height: 1.65; }
+      .ev-col li:first-child { margin-top: 0; }
+      .ev-col li:last-child { margin-bottom: 0; }
+      .tag { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 1px 8px; border-radius: 999px; vertical-align: 1px; margin-right: 6px; white-space: nowrap; }
+      .tag.ok { background: var(--accent-soft); color: var(--accent); }
+      .tag.warn { background: var(--warn-soft); color: var(--warn); }
+      .tag.mid { background: var(--gold-soft); color: var(--gold); }
+
+      /* ---------- chart ---------- */
+      figure.chart { margin: 20px 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 18px 10px; }
+      figure.chart figcaption { font-size: 14px; color: var(--ink-2); margin-top: 6px; }
+      figure.chart figcaption strong { color: var(--ink); }
+      .chart svg { width: 100%; height: auto; display: block; }
+      .chart .bar-a { fill: var(--accent); }
+      .chart .bar-b { fill: var(--muted); opacity: .55; }
+      .chart text { font-family: "Noto Sans SC", sans-serif; fill: var(--ink-2); }
+      .chart .val { font-family: "IBM Plex Mono", monospace; fill: var(--ink); font-weight: 500; }
+      .chart .axis { stroke: var(--line); stroke-width: 1; }
+
+      /* ---------- direction list ---------- */
+      .dirs { display: flex; flex-direction: column; gap: 12px; margin: 16px 0; }
+      .dir { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; }
+      .dir h4 { margin: 0 0 4px; font-size: 16.5px; font-family: "Noto Serif SC", serif; }
+      .dir p { margin: 4px 0; font-size: 14.5px; color: var(--ink-2); }
+      .dir p strong { color: var(--ink); }
+
+      /* ---------- domain grid ---------- */
+      .domains { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 16px 0; }
+      @media (max-width: 640px) { .domains { grid-template-columns: 1fr; } }
+      .dom { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; }
+      .dom h4 { margin: 0 0 2px; font-size: 16.5px; font-family: "Noto Serif SC", serif; }
+      .dom .status { font-size: 13px; font-weight: 700; color: var(--accent); margin: 0 0 8px; }
+      .dom .status.mixed { color: var(--gold); }
+      .dom ul { margin: 0; padding-left: 18px; }
+      .dom li { font-size: 14.5px; line-height: 1.65; margin: 6px 0; color: var(--ink-2); }
+      .dom li strong { color: var(--ink); }
+
+      /* ---------- ranked entries ---------- */
+      .rank { display: flex; flex-direction: column; gap: 14px; margin: 16px 0; }
+      .entry { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; display: grid; grid-template-columns: 44px 1fr; gap: 14px; }
+      @media (max-width: 480px) { .entry { grid-template-columns: 36px 1fr; gap: 10px; padding: 14px; } }
+      .entry .n { font-family: "Noto Serif SC", serif; font-weight: 900; font-size: 30px; line-height: 1; color: var(--accent); }
+      .entry h4 { margin: 2px 0 6px; font-size: 17px; font-family: "Noto Serif SC", serif; }
+      .entry p { margin: 6px 0; font-size: 14.5px; color: var(--ink-2); }
+      .entry p strong { color: var(--ink); }
+      .entry ol { margin: 6px 0 2px; padding-left: 20px; }
+      .entry li { font-size: 14.5px; line-height: 1.65; margin: 4px 0; color: var(--ink-2); }
+
+      .callout { border-radius: var(--radius); padding: 16px 18px; margin: 18px 0; font-size: 15px; }
+      .callout.warnbox { background: var(--warn-soft); border: 1px solid var(--warn); }
+      .callout.warnbox h4 { margin: 0 0 6px; color: var(--warn); font-size: 15.5px; }
+      .callout.warnbox ul { margin: 6px 0 0; padding-left: 18px; }
+      .callout.warnbox li { margin: 6px 0; }
+      .callout.key { background: var(--accent-soft); }
+      .callout.key h4 { margin: 0 0 6px; color: var(--accent); font-size: 15.5px; }
+      .callout p { margin: 4px 0; }
+
+      .steps { background: var(--surface-2); border-radius: var(--radius); padding: 16px 18px; margin: 16px 0; }
+      .steps h4 { margin: 0 0 8px; font-size: 15.5px; }
+      .steps ol { margin: 0; padding-left: 20px; }
+      .steps li { margin: 8px 0; font-size: 14.5px; line-height: 1.65; }
+
+      /* ---------- sources ---------- */
+      .sources { font-size: 13.5px; color: var(--ink-2); }
+      .sources li { margin: 7px 0; overflow-wrap: anywhere; }
+      footer { margin-top: 56px; border-top: 1px solid var(--line); padding-top: 16px; font-size: 13px; color: var(--muted); }
+      button, summary { min-height: 36px; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <header class="lead">
+        <p class="date">调研日期 2026 年 12 月 1 日 · 深度调研报告 + Gemini 与 ChatGPT 答复</p>
+        <h1>AI4Math 的未来，与 AI4Science 的入口</h1>
+        <p class="verdict"><strong>一句话结论：会增强，但不是自动的。</strong>数学训练能不能迁移到通用推理，取决于配方而不是学科本身——on-policy、长 CoT、可验证的训练能迁移；off-policy、短 CoT 的 SFT 往往不能，甚至会损害通用能力。而且 RLVR 只是把基座模型里已有的推理"磨尖"，造不出新推理——所以真正决定上限的是基座与中训语料，这正是你手里那条中训 pipeline 的位置。AI4Science 则是把这套方法搬过去：那里的验证器不再是 Lean，而是一个仿真器、一次 DFT 计算、一个 PDE 残差——更慢、更贵、更吵，而造便宜验证器正是你的长处能直接变现的地方。</p>
+      </header>
+
+      <nav class="toc" aria-label="目录">
+        <p>目录</p>
+        <ol>
+          <li><a href="#transfer">会增强模型推理吗：迁移证据，正反两面</a></li>
+          <li><a href="#future">AI4Math 接下来往哪走：七个方向</a></li>
+          <li><a href="#science">AI4Science 格局：各领域成熟度</a></li>
+          <li><a href="#relation">数学与科学的关系：底座、试验场、还是两条线</a></li>
+          <li><a href="#entry">给你的切入点：按匹配度排序</a></li>
+          <li><a href="#gemini">Gemini 的看法</a></li>
+          <li><a href="#chatgpt">ChatGPT 的看法</a></li>
+          <li><a href="#compare">ChatGPT 与 Gemini 的对照</a></li>
+          <li><a href="#unverified">未核实与开放问题</a></li>
+          <li><a href="#sources">来源</a></li>
+        </ol>
+      </nav>
+
+      <!-- ============ 1. Transfer ============ -->
+      <section id="transfer">
+        <div class="sec-head"><span class="sec-num">01</span><h2>会增强模型推理吗</h2></div>
+        <p class="lede">最受控的证据（Huan et al., ICML 2026）给出的答案是：<strong>大多数数学上成功的模型并不能迁移</strong>，但配方对了就能。机制是"激发与磨尖"——把基座里已有的推理分布调出来，而不是凭空造出新推理。这一节把正反证据并排放。</p>
+
+        <div class="ev">
+          <div class="ev-col for">
+            <h4>支持迁移的证据</h4>
+            <ul>
+              <li><span class="tag ok">已核实</span><strong>RL 迁移、SFT 遗忘。</strong>20 多个开源推理模型的评测加上 Qwen3-14B 上的受控实验：RL 调出来的模型跨域泛化良好，SFT 调出来的经常忘掉通用能力；关键机制是 on-policy——off-policy SFT 造成表征与输出漂移，on-policy RL 保住通用域的结构。（Huan et al., ICML 2026）</li>
+              <li><strong>长 CoT + 规则奖励有效。</strong>在数学上持续预训练只能部分泛化；短 CoT SFT 收益有限；<strong>长 CoT SFT 与基于规则的 RL 能显著提升泛化</strong>，因为它们把模型的推理过程延伸到了其他领域（5 个数学 + 8 个通用基准）。（Zhou et al., 2025）</li>
+              <li><strong>配方本身就是从数学里长出来的。</strong>GRPO 出自 DeepSeekMath（2024）；DeepSeek-R1 用 GRPO + 规则可验证奖励、无 SFT 冷启（R1-Zero），AIME 2024 pass@1 从 15.6% 升到 71.0%（多数投票 86.7%），同一个模型 GPQA Diamond 71.5%、Codeforces 2029。<em>但注意：</em>R1 的 RL 数据还包含代码、科学与逻辑，所以这不是干净的"纯数学迁移"证据。</li>
+              <li><strong>多域 RLVR 是协同而非互相干扰。</strong>数学、代码、科学、指令跟随混在一起训，与分开训再合并相比，推理密集型领域之间互相促进。（Borowiecki et al., 2026 年 2 月预印本，初步结论）</li>
+              <li><strong>验证器方法在跨域。</strong>数学里的过程奖励 / 生成式验证器（PRM、GenRM）已经用到了代码（单元测试）、科学过程有效性、PDE 残差上。Stanford CS224R 的 SciencePRM 报告：计算生物学分析流程的过程奖励在独立评分标准上 52% 对 25% 胜过只看结果的奖励（课程报告，小规模）。</li>
+            </ul>
+          </div>
+          <div class="ev-col against">
+            <h4>反对与限定</h4>
+            <ul>
+              <li><span class="tag warn">已核实</span><strong>多数数学模型迁移失败。</strong>同一篇 Huan et al. 的标题级结论：大多数在数学上成功的模型，没能把增益带到科学问答、智能体规划、代码、指令跟随上。</li>
+              <li><strong>RLVR 磨尖，不创造。</strong>RL 模型在小 k（pass@1）胜过基座，但大 k 时基座追平甚至反超；RL 模型的推理路径本来就在基座分布里；能力边界经常随 RLVR 变窄；六种 RLVR 算法表现相近、都远离基座上限。蒸馏反而能引入新模式。（Yue et al., NeurIPS 2025 Oral）</li>
+              <li><strong>泛化是有条件的，还会先跌后升。</strong>迁移同时受优化（性能先降后恢复，短 checkpoint 会低估它）、数据（验证过的长 CoT 稳定带来跨域增益，低质量数据有害）、基座能力（强模型能从玩具算术游戏里内化回溯等可迁移程序，弱模型只学到啰嗦）三者影响；且推理变强时安全性会变差。（Ren et al., COLM 2026）</li>
+              <li><span class="tag mid">二手转述</span><strong>支持集可能缩小，假奖励也能涨分。</strong>有研究称 RLVR 后失去已验证解法的题比新解出的多；GRPO 用<em>随机</em>奖励在 Qwen2.5-Math-7B 上也把 MATH-500 抬了 21.4 分（真值奖励 29.1 分）——说明一部分增益来自 GRPO 的裁剪偏差在放大既有行为，而非从正确性中学到东西。此条来自二手综述，原始论文未逐篇打开，引用时请留一分。</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3>这对你手头工作的含义</h3>
+        <p><strong>约束在基座，不在 RL 算法。</strong>Yue et al. 意味着 RLVR 超不过基座分布；OctoThinker 则显示中训质量决定 RL 的扩展性。所以从教材与论文构建中训数学语料，是对的杠杆——它扩大的是 RLVR 之后要磨尖的那个分布。前提是语料里要有长篇的、验证过的、带自我反思的推理轨迹，而不是只有短问答。</p>
+        <p><strong>语料要为迁移而设计，不只为 MATH/AIME。</strong>混入长 CoT、on-policy 风格数据（模型自己被拒绝采样筛出的正确轨迹）、以及与相邻领域接壤的数学（物理表述的应用题、形式化陈述、代码验证的构造）。Huan et al. 警告的正是 off-policy 蒸馏 SFT 这个"迁移杀手"。</p>
+        <p><strong>从第一天就测迁移。</strong>中训 checkpoint 要在 GPQA、LiveCodeBench、智能体/科学基准上评测，不能只看 MATH/AIME；而且要训得足够久，等到 Ren et al. 说的"先跌后升"走完，否则短 checkpoint 会误报"没有迁移"。</p>
+      </section>
+
+      <!-- ============ 2. AI4Math future ============ -->
+      <section id="future">
+        <div class="sec-head"><span class="sec-num">02</span><h2>AI4Math 接下来往哪走</h2></div>
+        <p class="lede">竞赛数学已经不是前沿了。前沿在七个方向上：从"解题"转向"理解"，从已解问题转向开放问题，从二值判对错转向连续验证器，以及把理论归纳做成数据飞轮。陶哲轩 2026 年 10 月的 "Math 2.0" 是其中最清晰的路线图：AI 辅助证明已经为数百个长期悬而未决的问题发布，数学家可能要花几个月才能完全理解它们——"证明稀缺"不再是这个领域的定义性特征，目标必须从产出证明转向消化、解释与应用。</p>
+
+        <figure class="chart" role="img" aria-label="柱状图：Qwen3-14B 在模式等待时间问题上，无理论时 pass@1 为 0.37，给出 oracle 理论后升至 0.83；理论带来的增益随求解预算增大从 +0.46 缩小到 +0.26 再到 +0.07">
+          <svg viewBox="0 0 720 322" xmlns="http://www.w3.org/2000/svg">
+            <text x="10" y="22" font-size="13.5" font-weight="700">理论在上下文里值多少（Gao &amp; Bi, arXiv:2611.34751）</text>
+            <!-- left panel: pass@1 -->
+            <text x="10" y="52" font-size="12.5">pass@1 · Qwen3-14B</text>
+            <line class="axis" x1="10" y1="240" x2="330" y2="240" />
+            <rect class="bar-b" x="60" y="153" width="70" height="87" />
+            <text class="val" x="95" y="143" text-anchor="middle" font-size="14">0.37</text>
+            <text x="95" y="262" text-anchor="middle" font-size="12.5">无理论</text>
+            <rect class="bar-a" x="180" y="45" width="70" height="195" />
+            <text class="val" x="215" y="66" text-anchor="middle" font-size="14" style="fill:#ffffff">0.83</text>
+            <text x="215" y="262" text-anchor="middle" font-size="12.5">给 oracle 理论</text>
+            <text x="10" y="284" font-size="11.5">正确解的中位 token 数同时从 10.2k 降到 6.3k</text>
+            <text x="10" y="302" font-size="11.5">等长的例题没有这个效果</text>
+            <!-- right panel: gain by budget -->
+            <text x="400" y="52" font-size="12.5">理论增益随求解预算增大而缩小</text>
+            <line class="axis" x1="400" y1="240" x2="710" y2="240" />
+            <rect class="bar-a" x="430" y="132" width="56" height="108" />
+            <text class="val" x="458" y="122" text-anchor="middle" font-size="13">+0.46</text>
+            <text x="458" y="262" text-anchor="middle" font-size="12.5">小预算</text>
+            <rect class="bar-a" x="530" y="179" width="56" height="61" />
+            <text class="val" x="558" y="169" text-anchor="middle" font-size="13">+0.26</text>
+            <text x="558" y="262" text-anchor="middle" font-size="12.5">中预算</text>
+            <rect class="bar-a" x="630" y="224" width="56" height="16" />
+            <text class="val" x="658" y="214" text-anchor="middle" font-size="13">+0.07</text>
+            <text x="658" y="262" text-anchor="middle" font-size="12.5">大预算</text>
+            <text x="400" y="284" font-size="11.5">长预算下，增益几乎全来自"能在预算内写完"</text>
+            <text x="400" y="302" font-size="11.5">写完的解正确率在各条件下均为 98–100%</text>
+          </svg>
+          <figcaption><strong>你那篇 theory 论文的核心数字。</strong>植入未发表定理时，强归纳器在三个定理族上分别恢复 60%、48%、约 0%；把多份笔记合并能恢复 61%，而最好的单份笔记只有 47%——归纳出的理论是碎片化的、偶尔还自信地错，所以瓶颈在验证，不在生成。</figcaption>
+        </figure>
+
+        <div class="dirs">
+          <div class="dir">
+            <h4>1 · 从解题到理解（Math 2.0）</h4>
+            <p>目标从"产出证明"变成"消化、解释、应用证明"；激励、发表与署名机制都要跟着变。这是陶哲轩在 <em>Nature</em>（2026 年 10 月 22 日）与 Caltech 讲座里给出的判断，也是整个方向图里置信度最高的一条——一手来源。</p>
+            <p class="src">来源：Tao, "Can maths survive AI?", Nature 658, 1103（2026-10-22），已核实 · <a href="https://www.nature.com/articles/d41586-026-03389-1?error=cookies_not_supported&code=a26f29cb-c50d-46a1-b224-3bb6e84bce5e">nature.com</a></p>
+          </div>
+          <div class="dir">
+            <h4>2 · 从竞赛题到前沿研究问题</h4>
+            <p>长程、多引理、数周量级的问题，需要探索与记忆机制，而不是一次生成；验证要"悲观"——所有并行审查都通过才算数。AI Mathematician（Liu et al.）声称在真实研究课题上产出了实质性的证明片段，但仍是预印本、小规模评测。</p>
+            <p class="src">来源：Liu et al., arXiv:2505.22451（2025-05-28）· <a href="https://arxiv.org/abs/2505.22451v1">arxiv.org</a></p>
+          </div>
+          <div class="dir">
+            <h4>3 · 开放问题基准取代饱和基准</h4>
+            <p>Epoch AI 的 FrontierMath Erdős（2026 年 9 月 1 日发布）：68 道截至 2026 年 8 月仍开放的 Erdős 问题，Thomas Bloom 策展，要求 Lean 证明，每题预算 $300 / 72 小时。首跑 GPT-6 Astra 解出 3%（2/68），其余模型 0%；基准外的额外尝试解出 5/68，花了 22 万美元以上的算力。<strong>11 月下旬流传的"Tier 1–3 达 95%、Tier 4 达 100%、Erdős 达 10.3%"只见于二手聚合站，未核实</strong>（见文末）。</p>
+            <p class="src">来源：Epoch AI（发布数字已核实）· <a href="https://epoch.ai/latest/announcing-frontiermath-erdos">epoch.ai</a></p>
+          </div>
+          <div class="dir">
+            <h4>4 · 发现而不只是证明：构造与猜想</h4>
+            <p>用自动评估器进化代码与构造，把有限情形推广成公式，走"发现 → 证明 → 形式验证"的流水线。AlphaEvolve 在分析、组合、几何、数论的 67 个问题上重现了大多数已知最优解、改进了若干个；更早还把 4×4 矩阵乘法的标量乘法次数从 49 降到 48、改进了 11 个亲吻数下界。</p>
+            <p class="src">来源：Georgiev, Gómez-Serrano, Tao &amp; Wagner, arXiv:2511.02864 · <a href="https://www.alphaxiv.org/abs/2511.02864v1">alphaxiv.org</a></p>
+          </div>
+          <div class="dir">
+            <h4>5 · 理论归纳与合并——你的论文所在的方向</h4>
+            <p>模型从例子里归纳出可复用的理论，再把碎片笔记合并；价值不只是准确率，更是 token 与完成率（见上图）。2027–2028 要看的，是"归纳 → 合并 → 验证 → 蒸馏回中训"会不会成为标准数据飞轮。</p>
+            <p class="src">来源：Gao &amp; Bi, arXiv:2611.34751（2026-11-25），已核实 · <a href="https://arxiv.org/abs/2611.34751">arxiv.org</a></p>
+          </div>
+          <div class="dir">
+            <h4>6 · 验证器成为核心对象</h4>
+            <p>从结果验证到过程验证再到生成式验证器；推理时"生成—排序—验证"；研究级任务用悲观/全票验证。生成式验证器把奖励建模写成下一个 token 预测，可以先推理再判断、还能用多数投票花推理算力。自适应版本先用便宜的奖励模型分诊、再上贵的验证器。</p>
+            <p class="src">来源：Lightman et al., arXiv:2305.20050；Zhang et al., arXiv:2408.15240（ICLR 2025）· <a href="https://arxiv.org/abs/2408.15240">arxiv.org</a>；Dughmi et al., arXiv:2605.17609 · <a href="https://arxiv.org/html/2605.17609v3">arxiv.org</a></p>
+          </div>
+          <div class="dir">
+            <h4>7 · 合成数据与中训决定上限</h4>
+            <p>质量筛选过的数学网络语料加长 CoT 问答放进中训，决定下游 RL 的扩展性；但语料选错会直接失败——OctoThinker 里 MegaMath-Web-Pro 提升基座与 RL，FineMath-4plus 则不行，长 CoT 问答还会带来啰嗦与不稳定。OpenMathInstruct-2 用 1400 万问答对把 Llama-3.1-8B 的 MATH 从 51.9% 提到 67.8%。另一项缩放研究显示合成数据的增益在约 300B token 附近趋于饱和。</p>
+            <p class="src">来源：Wang et al., arXiv:2506.20512 · <a href="https://arxiv.org/abs/2506.20512">arxiv.org</a>；Toshniwal et al., OpenMathInstruct-2, ICLR 2025；Scaling Laws of Synthetic Data, COLM 2025 · <a href="https://arxiv.org/pdf/2503.19551">arxiv.org</a></p>
+          </div>
+        </div>
+
+        <div class="callout key">
+          <h4>形式化的代价，别低估</h4>
+          <p>Epoch AI 记录了一个量级差：单位距离问题的人类自然语言证明是 18 页，形式化成 Lean 却写了 120 万行——主要因为一个"深"的未形式化结果必须从第一性原理重新推导。大规模自动形式化是方向，但成本结构和直觉完全不同。</p>
+        </div>
+      </section>
+
+      <!-- ============ 3. AI4Science ============ -->
+      <section id="science">
+        <div class="sec-head"><span class="sec-num">03</span><h2>AI4Science 格局</h2></div>
+        <p class="lede">2026 年的 AI4Science 极不均匀：结构生物学与天气预报是已经落地的胜局；药物与材料还停在"大规模生成候选"，端到端发现的独立证据很薄；自治实验室与智能体"共同科学家"是 2025–26 的资金浪潮——美国能源部 Genesis Mission 一期 297 个项目，二期 2026 年 10 月批了 1.59 亿美元。</p>
+
+        <div class="domains">
+          <div class="dom">
+            <h4>生物 / 蛋白 / 药物</h4>
+            <p class="status">最成熟 · 临床证据仍薄</p>
+            <ul>
+              <li>AlphaFold 2 拿下 2024 年诺贝尔化学奖（Hassabis 与 Jumper，Baker 以蛋白设计分享）；AlphaFold 3（2024 年 5 月）扩展到 DNA/RNA/配体/复合物；AlphaFold 数据库已有 <strong>2 亿+</strong> 结构。</li>
+              <li>Meta FAIR 的 ESM-2/ESMFold 与 ESM 宏基因组图谱（<strong>6 亿+</strong> 结构）；ESM3（<em>Science</em>, 2025 年 1 月）是生成式多模态蛋白模型；ESM 谱系 2026 年已归入 Chan Zuckerberg Biohub（Alex Rives 主持）。</li>
+              <li>Google Co-Scientist（<em>Nature</em> 2026 年 7 月）：多智能体 Gemini 假设生成系统，AML 药物重定位经体外验证、肝纤维化靶点经人源类器官验证——经 PubMed 核实。</li>
+              <li>Isomorphic Labs 2026 年 5 月完成 21 亿美元 B 轮，首个人体试验目标 2026 年底，截至报道时尚未进入人体；Insilico 的 rentosertib 2026 年 7 月启动 320 人 III 期试验。均为公司/二手口径。</li>
+            </ul>
+          </div>
+          <div class="dom">
+            <h4>化学 / 材料</h4>
+            <p class="status mixed">候选生成已成规模 · 端到端发现待证</p>
+            <ul>
+              <li>GNoME（<em>Nature</em> 2023）：220 万晶体，约 38 万个预测稳定。</li>
+              <li>Berkeley A-Lab（<em>Nature</em> 2023，<strong>2026 年 1 月更正</strong>）：17 天合成 57 个目标中的 36 个；"新材料"的说法被更正为"对预测平台是新的，不必然对科学是新的"。</li>
+              <li>MatterGen（微软，<em>Nature</em> 2025 年 1 月）：按性质条件生成的无机材料模型。Microsoft Discovery 的无 PFAS 浸没冷却原型约 200 小时完成，是公司口径、仅早期验证。</li>
+              <li>Lila Sciences 累计融资 5.5 亿美元做自治实验室；Periodic Labs 3 亿美元种子轮，先攻超导体。</li>
+            </ul>
+          </div>
+          <div class="dom">
+            <h4>物理 / 工程 / 能源</h4>
+            <p class="status">仿真与数字孪生 · DOE 主推</p>
+            <ul>
+              <li>Genesis Mission 二期（2026 年 10 月，已核实）：CFS SPARC 聚变数字孪生、MIT 格点 QCD、LBNL 加速器平台（MOAT-Core）、Fermilab 极端环境芯片、ORNL 量子磁体、Harvard 量子纠错。</li>
+              <li>AlphaEvolve 式进化搜索也已用在芯片与数据中心问题上（DeepMind）。</li>
+              <li>物理 AI 阵营分裂为两派：把学习型仿真器做大，还是与真实实验室闭环。</li>
+            </ul>
+          </div>
+          <div class="dom">
+            <h4>天气 / 气候</h4>
+            <p class="status">已业务化 · 最清晰的落地胜局</p>
+            <ul>
+              <li>GraphCast（2023）超过物理预报；GenCast（<em>Nature</em> 2024 年 12 月）在 1320 个目标中的 97.2% 上胜过 ECMWF 集合预报（DeepMind 口径）。</li>
+              <li>WeatherNext 3（2026 年 9 月）：5 公里、逐小时、从实时卫星数据学习，降水 CRPS 最高改善 60%（Google 口径）；WeatherNext Cyclones（<em>Nature</em> 2026 年 8 月，已开源）多给出约 1 天的准确提前量，单次可跑 1000 个情景，传统集合约 50 个。</li>
+              <li>ECMWF 的 AIFS 已业务运行；微软 Aurora（<em>Nature</em> 2025）是地球系统基础模型。</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3>谁在牌桌上</h3>
+        <p><strong>Google DeepMind：</strong>AlphaFold 系列、Isomorphic Labs、GNoME、GraphCast/GenCast/WeatherNext、AlphaEvolve、FunSearch、Co-Scientist、AlphaGenome。<strong>微软：</strong>MatterGen、Aurora、Discovery 平台（已 GA）、6000 万美元 Genesis/SPARK 承诺、Majorana 量子。<strong>美国能源部 Genesis Mission：</strong>297 个项目、17 个国家实验室，二期 1.59 亿美元，目标十年内把科研产出与影响翻倍。<strong>Meta FAIR / CZ Biohub：</strong>ESM 谱系。<strong>创业公司：</strong>Lila Sciences、Periodic Labs、Isomorphic Labs、CuspAI、FutureHouse、Harmonic（数学方向，Aristotle）。<strong>中国：</strong>上海 AI 实验室 "AGI4S 珠峰计划"（2026 年 4 月）、中科院 "磐石" 科学基础模型（二手季度综述口径）。</p>
+        <p class="src">注：有一篇二手文章称 Meta FAIR 办了 "Open Source AI for Science Summit" 并转向科学基础模型——<strong>未能核实，不要据此判断</strong>。</p>
+      </section>
+
+      <!-- ============ 4. Relation ============ -->
+      <section id="relation">
+        <div class="sec-head"><span class="sec-num">04</span><h2>数学与科学的关系</h2></div>
+        <p class="lede">三种说法都对，但有先后：数学先是<strong>试验场</strong>，结构上是<strong>底座与语言</strong>，同时它也是一条有自身目的的<strong>独立轨道</strong>。迁移过去的是方法，不是内容。</p>
+
+        <h3>试验场：为什么数学先行</h3>
+        <p>陶哲轩的解释很具体：数学先行是因为三条性质——<strong>客观可验证、完全可数字化、有一大批高质量的数字文献</strong>。"在数学里，证明在极限上可以被证明助手机械地验证，所以只要检查足够便宜，幻觉就不成问题。"前沿实验室因此优先攻数学，而不是缺少其中任何一条性质的应用领域，结果就是能力图景"极度锯齿状"。同样的逻辑解释了为什么天气预报（再分析验证便宜）和蛋白质结构（晶体学/冷冻电镜验证）比材料合成与湿实验生物学成熟得早。</p>
+
+        <h3>底座：科学本来就是用数学写的</h3>
+        <p>PDE 是"物理科学的核心语言"（RLVP 论文摘要语）。物理、化学、气候写在微分方程、优化、对称性与统计里。一个数学训练出来的模型若能熟练操作这些对象，操作的就不是科学的"翻译"，而是科学的原生表示。这是"数学 → 科学"迁移论证最强的版本，也是 PDE/科学计算成为最佳入口的原因。</p>
+
+        <h3>独立轨道：指标不是目的</h3>
+        <p>Math 2.0 的警告同样适用于科学：解题从来只是理解的一个<em>指标</em>，当证明变得丰盛之后，只优化指标本身是有害的。科学版的翻版是：优化可验证的代理量（一个 Lean 证书、一个 DFT 分数、一个基准分）而不做人类消化，会产出"没人理解的有效证书"；在科学里，没有机理理解就部署的模型"可能有严重后果"（陶哲轩，<em>Nature</em>）。而且科学的验证器归根结底是世界本身——一次实验、一次合成、一位患者——慢、贵、带噪声，不像 Lean。所以 AI4Science 不能直接继承 AI4Math 的飞轮，必须先<strong>把验证器造便宜</strong>（仿真器、代理模型、自驱动实验室）。这正是数学 + RLVR + infra 背景能创造价值的位置。</p>
+      </section>
+
+      <!-- ============ 5. Entry points ============ -->
+      <section id="entry">
+        <div class="sec-head"><span class="sec-num">05</span><h2>给你的切入点（按匹配度排序）</h2></div>
+        <p class="lede">排序标准是与你现有牌面的贴合度：数学博士 + 后训练/AI4Math + RLVR/验证器/数据飞轮 + 大规模 infra。生物湿实验药物发现钱最多，但数学贴合度最低，排最后——除非走 Meta 轨道内的 ESM/Biohub 谱系进去。</p>
+
+        <div class="rank">
+          <div class="entry">
+            <div class="n">1</div>
+            <div>
+              <h4>科学计算 / PDE 求解器 RL（RLVP 路线）</h4>
+              <p><strong>为什么贴合：</strong>这是最直接的移植——PDE 残差加函数空间误差构成一个<em>连续</em>验证器，替代数学里的二值判对错；数学博士能判断离散化、稳定性与边界处理；infra 能力负责跑仿真飞轮。Cai et al. 的 RLVP 显示：它胜过预训练与纯 SFT 基线，能零样本迁移到未见过的 PDE，且 RLVP 后训练的小模型在分布内能胜过直接提示前沿模型。</p>
+              <ol>
+                <li>用小策略模型复现 RLVP，覆盖双曲/抛物/椭圆 2–3 个 PDE 族；</li>
+                <li>把"硬可执行性 + 连续物理奖励"的混合验证器做成可复用的库；</li>
+                <li>测对留出 PDE 的零样本迁移与数值母题的组合性；</li>
+                <li>找拥有仿真器的伙伴：DOE Genesis 的 AI4HPC（Argonne），或聚变/天气方向的团队。</li>
+              </ol>
+              <p class="src">来源：Cai et al., arXiv:2607.10474（2026-07）· <a href="https://arxiv.org/abs/2607.10474">arxiv.org</a></p>
+            </div>
+          </div>
+
+          <div class="entry">
+            <div class="n">2</div>
+            <div>
+              <h4>材料 / 化学生成式设计 + 仿真验证器</h4>
+              <p><strong>为什么贴合：</strong>验证器是 DFT/分子模拟——贵，但可检验；数学侧是对称性、扩散模型、优化与按性质条件生成；飞轮是"提出 → 模拟 → 再训练"。</p>
+              <ol>
+                <li>在 MatterGen 式条件生成上加 RL 环，用 DFT 当奖励（EPFL Schwaller 组用 RL 引导 MatterGen，约 1000 次评估达到多数性质目标——二手时间线口径）；</li>
+                <li>先造一个便宜的代理验证器做分诊，再上 DFT；</li>
+                <li>锁定一个性质族（如固态电解质）并配一个实验室伙伴；没有独立合成验证之前，不要声称"发现"。</li>
+              </ol>
+              <p class="src">来源：MatterGen, Nature（2025-01）；A-Lab 更正的教训见第 03 节 · <a href="https://contentlora.com/wiki/self-driving-labs">contentlora.com</a></p>
+            </div>
+          </div>
+
+          <div class="entry">
+            <div class="n">3</div>
+            <div>
+              <h4>形式化 / 符号科学 + 方程发现</h4>
+              <p><strong>为什么贴合：</strong>离你现在的工作最近——Lean/形式方法、理论归纳、验证器设计全是现成技能。成本也最低，是把 arXiv:2611.34751 直接续下去的一条路。</p>
+              <ol>
+                <li>把 Gao &amp; Bi 的理论归纳协议搬到科学域：植入一条已知定律，测归纳理论的恢复率；</li>
+                <li>为稀疏 PDE 发现造一个对"离散化误差套利"鲁棒的验证器——已有研究显示验证结论会随数值汇总方式的选择而翻转（Oikonomou &amp; Raonic, arXiv:2611.01334）；</li>
+                <li>参与 Lean Formal Conjectures / Mathlib 相邻的形式化科学库。</li>
+              </ol>
+              <p class="src">来源：<a href="https://ai.info/paper/the-verifier-is-part-of-the-simulator-evidence-view-gaming-in-agentic-2611.01334">ai.info（arXiv:2611.01334 索引）</a>；<a href="https://epoch.ai/latest/announcing-frontiermath-erdos">epoch.ai</a></p>
+            </div>
+          </div>
+
+          <div class="entry">
+            <div class="n">4</div>
+            <div>
+              <h4>天气 / 气候神经算子</h4>
+              <p><strong>为什么贴合：</strong>AI4Science 里最业务化的领域；PDE 加规模化数据飞轮，infra 能力是决定性的（十万卡集群、5 公里全球预报）。</p>
+              <ol>
+                <li>在一个区域预报任务上微调/RL 调一个神经算子，用物理残差当奖励；</li>
+                <li>做集合校准——WeatherNext Cyclones 的已知弱点是低估峰值强度、集合离散度太窄（2026 年 11 月 GRL 研究，二手口径）；</li>
+                <li>进入 ECMWF AIFS / NVIDIA Earth-2 的开放生态，不要从零造模型。</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="entry">
+            <div class="n">5</div>
+            <div>
+              <h4>计算生物——做过程验证器，不碰湿实验</h4>
+              <p><strong>为什么贴合（有限）：</strong>生物的资金与数据最多（18 亿美元开放数据计划；ESM 谱系与 Meta 相邻），但湿实验验证慢、数学贴合最弱。真正贴合的是<em>计算</em>那一层：分析流水线的有效性本身就是个验证器问题。</p>
+              <ol>
+                <li>给组学/数据分析智能体造 SciencePRM 式过程奖励（归一化、检验有效性、数据泄漏、多重检验）——Stanford CS224R 报告里过程奖励在独立标准上 52% 对 25% 胜过结果奖励；</li>
+                <li>经 Meta/Biohub 的 ESM 关系，提供中训 + RLVR 给蛋白序列–结构模型；</li>
+                <li>不要一开始就自己扛一个湿实验项目。</li>
+              </ol>
+              <p class="src">来源：SciencePRM, Stanford CS224R（2026）· <a href="https://cs224r.stanford.edu/projects/pdfs/Zijian%20(Carl)%20Ma%20submission_416288476/cs224r_final_report_2026.pdf">stanford.edu（PDF）</a>；ESM · <a href="https://ai.meta.com/blog/protein-folding-esmfold-metagenomics/">ai.meta.com</a></p>
+            </div>
+          </div>
+
+          <div class="entry">
+            <div class="n">6</div>
+            <div>
+              <h4>智能体共同科学家 / 自治实验室基础设施</h4>
+              <p><strong>为什么贴合（有条件）：</strong>若与实验室配对，杠杆最高；但单独立项时数学贴合最低。你的贡献点是飞轮与 infra——编排、记忆、验证、数据治理——不是领域科学本身。</p>
+              <ol>
+                <li>以验证/infra 角色加入一个已有的环：DOE Genesis 项目、Lila/Periodic 式实验室，或 Microsoft Discovery；</li>
+                <li>给环做仪表：每个已验证结果的成本、污染追踪、验证器审计；</li>
+                <li>把环的失败模式也发出来，不只发成功。</li>
+              </ol>
+              <p class="src">来源：DOE Genesis（已核实）· <a href="https://www.energy.gov/articles/energy-department-announces-new-genesis-mission-awards-advance-super-intelligence-science">energy.gov</a>；Co-Scientist · <a href="https://pubmed.ncbi.nlm.nih.gov/42156544/">pubmed.ncbi.nlm.nih.gov</a></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="steps">
+          <h4>跨方向通用的四步</h4>
+          <ol>
+            <li><strong>先选一个能在分钟级跑完的验证器。</strong>数学里是 Lean/答案核对；科学里的等价物是 PDE 求解器、DFT 代理或仿真器。验证器跑不便宜，就没有 RLVR 飞轮。</li>
+            <li><strong>把理论归纳实验搬到科学（第 3 名，最便宜）：</strong>直接复用 arXiv:2611.34751，几个月能出一个可发表的结果，同时检验"理论值它省下的推理"在数学之外是否成立。</li>
+            <li><strong>把中训语料当作迁移的载体：</strong>在教材/论文语料里加入物理表述的数学、形式化陈述与仿真代码轨迹，从第一个 checkpoint 起就在 GPQA/LiveCodeBench 上测迁移。</li>
+            <li><strong>找伙伴，不要单干：</strong>上面每一个 2026 年的 AI4Science 胜局都有实验室/仪器伙伴（Stanford 类器官、Berkeley A-Lab、CFS SPARC、NHC）。DOE Genesis 的项目组合就是最清楚的一张"谁握着仪器"的地图。</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ============ 6. Gemini ============ -->
+      <section id="gemini">
+        <div class="sec-head"><span class="sec-num">06</span><h2>Gemini 的看法</h2></div>
+        <p>同一个问题也问了 Gemini。它的结论同样是肯定的，但强调<strong>不是自动迁移</strong>：数学练出来的不是知识，而是"在高复杂度下保持逻辑一致、主动找反例、走进死胡同能回溯"的搜索策略——这正是通用推理最缺的骨架。反哺的三条路径是可验证奖励（RLVR）、自我验证纠错、抽象与理论归纳。边界也很明确：通用领域大多没有 ground truth，数学式的绝对严密有时会让模型在模糊问题上钻牛角尖。</p>
+        <p>它给的 AI4Math 四个未来方向：大规模自动形式化与长程证明、反例构造与猜想生成、连续数学（PDE/概率）的符号—数值混合推理、合成数据自博弈。AI4Science 的判断是：已从 AlphaFold 式单点模型时代进入"科学基础模型 + 代理式科研工作流"，验证闭环正从 Lean 向物理仿真器（DFT、分子动力学、有限元）迁移；给你的首站建议是纯计算闭环（计算物理、PDE、分子动力学），避开湿实验，1 到 2 个月先跑通一个最小闭环。这与上面深度调研的排序（PDE/RLVP 第一）互相印证。</p>
+        <p class="src">全文：<a href="https://gemini.google.com/app/2007b403ce82456e">Gemini 对话记录</a>。</p>
+      </section>
+
+      <!-- ============ 7. ChatGPT ============ -->
+      <section id="chatgpt">
+        <div class="sec-head"><span class="sec-num">07</span><h2>ChatGPT 的看法</h2></div>
+        <p class="lede">同一个问题也问了 ChatGPT。它与 Gemini 和深度调研的大方向一致——<strong>数学训练能迁移，但不会自动完整迁移</strong>——但更谨慎，也更"纲领化"：它把 AI4Math 定义为训练形式化思考、发现规律、构造假设、验证结论、发展理论的场所，是通用推理的训练场；AI4Science 则是这套能力向真实世界科学的延伸。给你的定位一句话：<strong>从数学推理后训练出发，研究如何把模型训练成能够自主进行科学发现的 agent</strong>——它给这个定位起了个名字，叫 "Post-training for Mathematical and Scientific Discovery"。</p>
+
+        <h3>AI4Math 的五个阶段：价值在后三段</h3>
+        <p>ChatGPT 把 AI4Math 的发展拆成五个逻辑阶段，并明确说真正有长期价值的是后三个：</p>
+        <div class="dirs">
+          <div class="dir">
+            <h4>阶段 1–2 · 解题与形式验证（已在发生）</h4>
+            <p><strong>1. 解题：</strong>竞赛题、大学数学到 IMO / Putnam / 研究生问题，核心是正确率与推理深度。<strong>2. 形式验证与定理证明：</strong>生成 Lean 等形式语言可检查的证明，学会区分"似乎正确"和"确实成立"。</p>
+          </div>
+          <div class="dir">
+            <h4>阶段 3 · 猜想生成与数学发现</h4>
+            <p>从已知定理、反例与结构中发现潜在规律，提出猜想，再尝试证明或证伪。解题与研究的区别在这里拉开：解题是给定问题、运用已有定理；研究是发现值得研究的问题、发现新定理、提炼可推广的结构。</p>
+          </div>
+          <div class="dir">
+            <h4>阶段 4 · 理论构建与抽象</h4>
+            <p>不只解决一个具体问题，而是发现一类问题的共同结构，建立引理、定理与更一般的理论框架——与你那篇理论归纳论文（第 02 节方向 5）是同一件事。</p>
+          </div>
+          <div class="dir">
+            <h4>阶段 5 · 自主数学研究</h4>
+            <p>模型能提出研究问题、读文献、找突破口、做实验或计算、证明结论，并形成可供人类审查的成果。ChatGPT 的判断：AI4Math 的长期上限不在"能不能解出更难的题"，而在"能不能成为真正参与数学知识生产的系统"。</p>
+          </div>
+        </div>
+
+        <h3>迁移：五种能力、三层收益，以及一个可直接立项的对照实验</h3>
+        <p>ChatGPT 认为真正值得研究的问题是：<strong>数学推理中哪些认知操作具有跨领域不变性。</strong>它拆出五种可迁移能力——验证（主动找答案不成立的条件，目标是训出一个 domain-independent critic）、抽象与结构识别（迁移的是结构识别方法，不是具体知识）、归纳（从案例到一般规律，但 pattern recognition 不等于理论发现，还要找到机制与成立条件）、分解（大定理拆成引理，对应 agent 的层次化任务规划）、对知识边界的认识（区分已知事实、推导结论、未证猜想、已被反例推翻的命题——科学里就是不能把仿真结果当实验事实、不能把相关当因果）。</p>
+        <p>它还提醒，数学训练的收益可能来自三个完全不同的来源，必须分开证明：<strong>A. 数学知识迁移</strong>（符号与套路，容易观察）；<strong>B. 算法推理迁移</strong>（分解、验证、反例搜索、抽象、归纳——最值得研究）；<strong>C. 学会推理本身</strong>（在陌生环境中探索、形成假设、获取反馈、修正策略——长期价值最大）。一个模型在数学基准上提升 20%，完全可能只是更擅长数学题的分布，B 和 C 都没有发生。</p>
+        <div class="steps">
+          <h4>ChatGPT 建议的迁移对照研究（可直接当实验设计用）</h4>
+          <ol>
+            <li><strong>五种训练方式对照：</strong>outcome RL（只奖最终答案）、process RL（奖中间过程）、verifier RL（训练主动验证与反例搜索）、Lean RL（形式证明环境）、混合域 RL（数学 + 代码 + 科学）。</li>
+            <li><strong>在数学之外测：</strong>代码推理、新规则下的逻辑推理、未见过的科学问题、长程任务规划、对自身答案的错误识别、面对错误前提时的纠错。</li>
+            <li><strong>两个关键 ablation：</strong>控制训练 token 与计算量（排除"只是训得更多"）；控制数学知识暴露（区分学到的是数学知识还是通用推理策略）。</li>
+            <li><strong>一个尖锐的探针实验：</strong>只在 Lean 里做 RL，再测它在 Python 调试、算法设计、科学推理上的迁移——若迁移存在且能定位到验证、分解、反例搜索等具体机制，就是很有价值的结果。</li>
+          </ol>
+        </div>
+        <p>这与第 01 节的实证结论互补：调研给的是"已经测到了什么"（on-policy 能迁移、RLVR 只磨尖不创造），ChatGPT 给的是"下一步该怎么测"。两者在一点上完全一致——跨领域迁移<strong>尚未被证明</strong>，它本身就是一个值得做的研究问题。</p>
+
+        <h3>AI4Science：六个方向，科学计算被单独点名</h3>
+        <p>ChatGPT 先划了一条界线：AI4Science 不等于用 LLM 帮科学家读论文、写论文，核心是让 AI 参与科学知识的生产全闭环——提出问题 → 形成假设 → 设计实验 → 执行与观测 → 分析与验证 → 形成新知识。它把格局分成六个方向：生物（AlphaFold 等，生态最大）、化学（分子生成、逆合成、量子化学、催化）、材料（结构—性质关系发现与验证）、物理（与数学最接近，物理规律 → 数学模型 → 数值解 → 实验验证）、<strong>科学计算</strong>、以及自主科学 agent。</p>
+        <p>其中它<strong>特别强调科学计算容易被低估</strong>：神经算子、PINN、数值 PDE 求解器、可微模拟、代理模型、反问题。传统 ML 是学一个输入到输出的映射，科学 ML 是学"从初始与边界条件到未来状态的演化算子"，需要函数空间、微分方程、边界条件、数值稳定性与物理约束——数学背景在这里最容易形成直接的技术优势。这与深度调研把 PDE / RLVP 排在切入点第一位，是同一个判断。</p>
+        <p>它对数学与科学关系的表述也更锋利：数学的 <em>verification</em> 与科学的 <em>validation</em> 不能混为一谈。数学结论可以在封闭形式系统内获得严格逻辑保证；科学结论即使有模型、模拟与实验支持，也仍受测量误差、随机性、因果混淆、未观测变量与可重复性制约。交叉点是中间那层 scientific reasoning——PDE、优化、统计与因果推断、物理约束、计算实验。</p>
+
+        <h3>给你的切入：三档、一个主攻点、五个项目</h3>
+        <p>切入分三档，与第 05 节调研排序基本同构：<strong>第一档</strong>科学计算 / 数学物理（衔接最自然）；<strong>第二档</strong>材料 / 计算化学（大量可建环境、可设计 reward 的问题）；<strong>第三档</strong>计算生物 / 药物发现（机会大，但领域知识、实验合作与数据资源要求最高）。它明确建议：不要把定位改成普通的 AI for Biology / Chemistry 研究者，而要做研究 scientific reasoning、scientific agents 与可验证科学发现的人。</p>
+        <p>最值得做的切入点它命名为 <strong>Scientific Reasoning Post-training</strong>：像训练数学推理模型一样训练能做研究的模型。从数学 RL 到科学 RL 的映射很直接——Lean 证明器对应科学仿真器，证明状态对应科学状态，tactic 对应实验 / 代码 / 工具动作，反例对应失败的实验与证伪，证明奖励对应科学的结果 + 过程奖励。难点在 reward：科学假设暂时无法验证也可能很有价值，一次失败的实验也可能信息量很大，所以它提出<strong>四层 reward</strong>——正确性、一致性（满足物理规律与已知事实）、<strong>信息增益</strong>（实验是否能区分竞争假设，用 IG(E) = H(H) − E[H(H|o)] 表达，它认为这层最值得研究）、发现（是否产生有意义的新规律或新预测）。</p>
+        <div class="dirs">
+          <div class="dir">
+            <h4>项目 A · 数学 RL 能否迁移到科学推理</h4>
+            <p>在 Lean / 数学证明 / 数学计算环境中训练，在 PDE、物理模拟、科学代码环境中测试，对比混合域 RL；重点不是刷某个基准，而是找到跨域迁移的机制。ChatGPT 称它"最适合建立个人研究主线"。</p>
+          </div>
+          <div class="dir">
+            <h4>项目 B · 科学假设生成的 RL</h4>
+            <p>训练模型主动提出可被实验验证的假设，走"观测 → 假设 → 实验 → 反馈"闭环；与数学的猜想生成很接近，区别是科学假设最终面对实验与观测，而非逻辑证明。</p>
+          </div>
+          <div class="dir">
+            <h4>项目 C · 科学验证器 / Critic</h4>
+            <p>训练专门检查科学推理的模型：识别推导错误、物理约束违反、不合理的实验设计、统计推断错误、因果混淆与过度解释。但验证器本身也会犯错，不能把另一个 LLM 的判断当 ground truth，须结合独立计算器、模拟器、统计检验与专家审查。</p>
+          </div>
+          <div class="dir">
+            <h4>项目 D · 长程科学研究 Agent</h4>
+            <p>让模型完成持续几十到几百步的研究任务：读文献、选工具、设计计算实验、写代码、分析结果、修正假设、形成报告。核心问题是长程 RL、层次规划、记忆、自我纠错、实验选择与成本感知的探索。</p>
+          </div>
+          <div class="dir">
+            <h4>项目 E · Math-to-Science Curriculum</h4>
+            <p>设计一条从形式数学 → 计算数学 → 数学建模 → 科学仿真 → 科学发现的五级课程，回答一个更大的问题：是否存在一条能系统性训练科学发现能力的学习路径？</p>
+          </div>
+        </div>
+        <p>它给的 1–2 年规划是四阶段：0–3 个月建立定位并跑出一个数学→科学迁移 baseline；3–6 个月建科学推理基准与环境、比较不同数学训练方法的迁移、研究信息增益与反例搜索奖励，产出一篇 scientific reasoning post-training 的工作；6–12 个月走向长程研究与自动实验设计，做出有科学发现能力的 agent 原型；12–24 个月做开放式科学发现与可重复的发现评估体系，让 AI4Math 与 AI4Science 互相促进。贯穿始终要积累的四种能力是：环境设计、验证器与 reward 设计、长程 agent 训练、科学评估——它判断未来稀缺的不是会调某个 RL 算法的人，而是能把一个复杂领域转化成可训练、可评估、可持续改进的 reasoning environment 的人。</p>
+
+        <h3>三个容易被忽视的方向</h3>
+        <div class="dirs">
+          <div class="dir">
+            <h4>1 · 数学研究能力可能是科学发现能力的"预训练"</h4>
+            <p>把问题再扩大一层：数学研究训练的不是某个领域的知识，而是识别结构、提出可检验命题、找证明策略、构造反例、识别必要条件、从特殊情形抽象一般规律——这些正是科学发现的底层技能。但数学训练并不充分：科学还额外需要因果推断、实验设计、统计建模、物理直觉与对真实世界的 grounding。</p>
+          </div>
+          <div class="dir">
+            <h4>2 · Scientific RL 可能是 RLVR 的重要扩展</h4>
+            <p>数学 RLVR 的天然优势是答案可被严格验证；科学里大多数问题没有这样简单的验证器，会催生分层的反馈范式——精确验证、近似验证、统计验证、仿真反馈、实验反馈、专家反馈——每种都需要不同的 reward 设计。更进一步可以研究 <strong>meta-verifier</strong>：模型先判断当前问题适合哪种验证方式，再调用相应的验证工具。这比把 GRPO 直接套到科学数据上更有研究价值。</p>
+          </div>
+          <div class="dir">
+            <h4>3 · 科学发现需要不同于数学解题的 test-time scaling</h4>
+            <p>数学解题可以靠更多搜索、更多采样、更多证明尝试涨成功率；科学研究不能只追求更多 token。一个好的科学 agent 要知道何时继续查文献、何时多跑模拟、何时设计新实验、何时找反例、何时换假设、何时停下当前路径。<strong>test-time 算力的分配本身就是一个研究问题</strong>——它把 RL、贝叶斯实验设计与科学发现连在了一起。</p>
+          </div>
+        </div>
+
+        <h3>定位：Post-training for Mathematical and Scientific Discovery</h3>
+        <p>ChatGPT 最后把整条线收敛成一个研究命题：<strong>能不能训练模型不只是解题，而是发现、验证并推广新知识</strong>（"Can we train models not just to solve problems, but to discover, verify, and generalize new knowledge?"）。它给你的最具体定位就是本节开头那个名字——Post-training for Mathematical and Scientific Discovery——由三个支柱撑着：</p>
+        <div class="dirs">
+          <div class="dir">
+            <h4>支柱 1 · Transferable reasoning</h4>
+            <p>数学训练如何提升通用推理与科学推理——对应前面的五种可迁移能力与 A/B/C 三层收益。</p>
+          </div>
+          <div class="dir">
+            <h4>支柱 2 · Verifiable scientific RL</h4>
+            <p>如何利用数学、计算与实验反馈训练科学推理——对应 Scientific Reasoning Post-training 与四层 reward。</p>
+          </div>
+          <div class="dir">
+            <h4>支柱 3 · Autonomous research agents</h4>
+            <p>如何让模型从解决给定问题，走向发现新问题、新规律与新理论——对应五阶段发展观的后三段。</p>
+          </div>
+        </div>
+        <p>它还附了一条很现实的建议：不要急着把自己变成全领域的 AI4Science 研究者。先在数学推理、形式验证与 post-training 的交叉处形成深度，再通过一个具体科学领域建立实验能力与合作网络——数学是理论优势，post-training 是方法优势，科学发现是长期要解决的问题，这三者的结合比单独刷数学基准或单独做某个科学领域的预测模型更容易形成辨识度。</p>
+
+        <h3>ChatGPT 的推荐阅读</h3>
+        <p>它点名了五篇（组）值得先读的工作，并建议优先读第一、第三、第四篇——它们恰好连起数学推理、数学研究与自主科学发现这条线：</p>
+        <ol>
+          <li><strong>Olympiad-level formal mathematical reasoning with reinforcement learning</strong>——理解形式化数学 RL（AlphaProof 路线）。</li>
+          <li><strong>Improving mathematical reasoning with process supervision</strong>（Lightman et al.）——理解过程监督与推理训练。</li>
+          <li><strong>From Solvers to Research</strong>——理解 AI4Math 从解题走向研究 agent 的方向。</li>
+          <li><strong>From AI for Science to Agentic Science</strong>——理解科学 agent 的整体框架。</li>
+          <li><strong>Foundation Models for Scientific Discovery</strong>（2025 年 NeurIPS 立场论文）——理解 AI4Science 的长期范式变化。</li>
+        </ol>
+        <p class="src">注：以上书目按 ChatGPT 答复原文列出；其中第三、四篇的准确题名与出处未在本页调研中逐一核实，引用前请先核对原文。</p>
+        <p class="src">全文：<a href="https://chatgpt.com/uc/6b0e4d6d-13ec-83ea-8eb8-3d3aadc9872b">ChatGPT 对话记录</a>。注：以上为对该答复的归纳转述，非逐字引用。</p>
+      </section>
+
+      <!-- ============ 8. ChatGPT vs Gemini ============ -->
+      <section id="compare">
+        <div class="sec-head"><span class="sec-num">08</span><h2>ChatGPT 与 Gemini 的对照</h2></div>
+        <p class="lede">同一个问题、同一个提问背景，两份答复的大框架高度重合，分歧集中在<strong>对迁移的乐观程度</strong>和<strong>框架的收敛方式</strong>上。深度调研的实证结论可以看作第三方校验：它站在 ChatGPT 一侧的谨慎立场上，并给出了更硬的底线。</p>
+
+        <div class="ev">
+          <div class="ev-col for">
+            <h4>一致的地方</h4>
+            <ul>
+              <li><strong>切入排序相同：</strong>科学计算 / 数学物理排第一，材料 / 计算化学第二，计算生物 / 药物第三——数学背景在纯计算闭环里优势最直接，湿实验最后。</li>
+              <li><strong>都反对急着选学科：</strong>先在数学推理 + 形式验证 + post-training 的交叉处形成深度，再借一个具体科学领域落地，而不是把自己改造成普通的 AI for Biology / Chemistry 研究者。</li>
+              <li><strong>首选切入点相同：</strong>都把 Scientific Reasoning Post-training（或等价表述）列为最值得做的主攻点——像训练数学推理模型一样训练能做研究的模型。</li>
+              <li><strong>迁移不是自动的：</strong>两边都明确说数学能力不会自动、完整地迁移成通用推理，需要实验去验证迁移到底发生了没有、发生在哪一层。</li>
+              <li><strong>验证闭环是关键变量：</strong>数学里是 Lean，科学里换成物理仿真器（DFT、分子动力学、有限元）；验证器造不便宜，飞轮就转不起来。</li>
+            </ul>
+          </div>
+          <div class="ev-col against">
+            <h4>分歧的地方</h4>
+            <ul>
+              <li><strong>对迁移的乐观程度不同。</strong>Gemini 偏乐观：数学练出的搜索策略——保持逻辑一致、主动找反例、走进死胡同能回溯——本身就是通用推理的骨架。ChatGPT 更谨慎：把收益拆成知识（A）、算法推理（B）、学会推理本身（C）三层，坚持只有 B、C 被对照实验证明，才算迁移真的发生。</li>
+              <li><strong>框架的收敛方式不同。</strong>ChatGPT 给出完整的纲领：五阶段 AI4Math 发展观、五种可迁移能力、四层 reward，并把定位收敛为一个带三支柱的名字（Post-training for Mathematical and Scientific Discovery）。Gemini 的答复更偏方向清单与近期动作：四个未来方向、首站选纯计算闭环、1 到 2 个月先跑通一个最小闭环。</li>
+              <li><strong>独有贡献不同。</strong>ChatGPT 单独提出了信息增益奖励（用实验区分竞争假设）、meta-verifier 与 test-time 算力分配三个研究问题；Gemini 则提醒了数学式严密的副作用——在没有 ground truth 的模糊问题上，模型可能钻牛角尖。</li>
+              <li><strong>深度调研的校验：</strong>实证一侧比两份答复都更冷——多数数学模型实测迁移失败，RLVR 只磨尖不创造新推理，上限由基座与中训语料决定。两份答复谈的是"应该怎么研究迁移"，调研给的是"到目前为止测到了什么"。</li>
+            </ul>
+          </div>
+        </div>
+        <p>合起来看，三路来源的共同底线是：<strong>长期价值在猜想、理论与自主研究，不在刷题；科学计算 / PDE 是数学背景的第一入口；验证器是瓶颈也是杠杆。</strong>真正没共识的只有一件事——迁移到底有多强——而这恰好是 ChatGPT 那个 cross-domain transfer 对照实验要回答的问题。</p>
+      </section>
+
+      <!-- ============ 9. Unverified ============ -->
+      <section id="unverified">
+        <div class="sec-head"><span class="sec-num">09</span><h2>未核实与开放问题</h2></div>
+        <div class="callout warnbox">
+          <h4>以下说法只见于二手聚合站，没有一手来源，不要当作已确立的事实引用</h4>
+          <ul>
+            <li><strong>2026 年 11 月的"突破"类消息：</strong>黎曼假设的 Lean 证明于 11 月 21 日获认证、无强迫三维 Navier–Stokes/Euler 爆破、费马大定理形式化（2026 年 9 月）——均未找到 Lean/Mathlib、Clay 研究所或 Epoch 排行榜的一手页面核对；其中一个二手来源自己也注明，Clay 在 11 月 22 日仍把黎曼假设列为未解。</li>
+            <li><strong>FrontierMath 后续分数：</strong>Tier 1–3 达 95%、Tier 4 达 100%、Erdős 达 10.3%（11 月下旬）——只有二手聚合来源，Epoch 官方页面未证实。</li>
+            <li><strong>公司口径的 AI4Science 结果：</strong>Lila 的 2942 个催化剂筛选、Anthropic 的 15 个蛋白结合靶点中 14 个、Isomorphic 的试验时间表、微软 200 小时冷却液、WeatherNext 的降水增益——均为公司或二手口径，未找到同行评议的复现。</li>
+            <li><strong>随机奖励 GRPO 与支持集收缩</strong>（Shao et al. 2025；Wu et al. 2025）：经二手综述引用，原始论文本轮未打开。</li>
+            <li><strong>Meta FAIR "Open Source AI for Science Summit" / 科学基础模型转向：</strong>只有一篇低质量二手文章，未核实。</li>
+          </ul>
+        </div>
+        <p><strong>真正的开放问题：</strong>FrontierMath Erdős 在固定 $300 预算下能否从 3–10% 走向两位数，且解法是被"消化"了还是只拿到 Lean 证书（陶哲轩的检验标准）；理论归纳流水线会不会成为标准飞轮；验证器会不会全面从二值走向连续/分级奖励（物理方向已经在发生）；以及评测会不会从"已解问题的 pass@1"转向理解类指标——讲解质量、库复用率、消化所需时间。</p>
+      </section>
+
+      <!-- ============ 10. Sources ============ -->
+      <section id="sources">
+        <div class="sec-head"><span class="sec-num">10</span><h2>来源</h2></div>
+        <h3>一手来源（2026 年 12 月 1 日直接打开核实）</h3>
+        <ul class="sources">
+          <li>Gao &amp; Bi, "What Is a Theory Worth to an LLM Solver?", arXiv:2611.34751（2026-11-25）— <a href="https://arxiv.org/abs/2611.34751">arxiv.org/abs/2611.34751</a></li>
+          <li>Huan et al., ICML 2026, PMLR 306:46232–46268 — <a href="https://proceedings.mlr.press/v306/huan26a.html">proceedings.mlr.press/v306/huan26a.html</a></li>
+          <li>Tao, "Can maths survive AI?", Nature（2026-10-22）— <a href="https://www.nature.com/articles/d41586-026-03389-1?error=cookies_not_supported&code=a26f29cb-c50d-46a1-b224-3bb6e84bce5e">nature.com/articles/d41586-026-03389-1</a></li>
+          <li>Epoch AI, "Announcing FrontierMath Erdős"（2026-09-01）— <a href="https://epoch.ai/latest/announcing-frontiermath-erdos">epoch.ai/latest/announcing-frontiermath-erdos</a></li>
+          <li>DOE, Genesis Mission Phase II awards（2026-10-08）— <a href="https://www.energy.gov/articles/energy-department-announces-new-genesis-mission-awards-advance-super-intelligence-science">energy.gov</a></li>
+          <li>Gottweis et al., Co-Scientist, Nature 2026, 655:487–496 — <a href="https://pubmed.ncbi.nlm.nih.gov/42156544/">pubmed.ncbi.nlm.nih.gov/42156544</a></li>
+        </ul>
+        <h3>同题模型答复（2026 年 12 月 1 日）</h3>
+        <ul class="sources">
+          <li>Gemini 答复 — <a href="https://gemini.google.com/app/2007b403ce82456e">gemini.google.com/app/2007b403ce82456e</a></li>
+          <li>ChatGPT 答复 — <a href="https://chatgpt.com/uc/6b0e4d6d-13ec-83ea-8eb8-3d3aadc9872b">chatgpt.com/uc/6b0e4d6d-13ec-83ea-8eb8-3d3aadc9872b</a></li>
+        </ul>
+        <h3>索引来源（检索结果 / 摘要文本）</h3>
+        <ul class="sources">
+          <li>Zhou et al., 数学到通用的迁移, arXiv:2507.04391 — <a href="https://arxiv.org/abs/2507.04391">arxiv.org/abs/2507.04391</a></li>
+          <li>Yue et al., RLVR 的边界, arXiv:2504.13837（NeurIPS 2025 Oral）— <a href="https://arxiv.org/abs/2504.13837">arxiv.org/abs/2504.13837</a></li>
+          <li>Ren et al., SFT 泛化的条件, arXiv:2604.06628（COLM 2026）— <a href="https://arxiv.org/abs/2604.06628">arxiv.org/abs/2604.06628</a></li>
+          <li>Liu et al., AI Mathematician, arXiv:2505.22451 — <a href="https://arxiv.org/abs/2505.22451v1">arxiv.org/abs/2505.22451v1</a></li>
+          <li>Wang et al., OctoThinker / MegaMath, arXiv:2506.20512 — <a href="https://arxiv.org/abs/2506.20512">arxiv.org/abs/2506.20512</a></li>
+          <li>Cai et al., RLVP（Reinforcement Learning with Verifiable Physics）, arXiv:2607.10474 — <a href="https://arxiv.org/abs/2607.10474">arxiv.org/abs/2607.10474</a></li>
+          <li>Georgiev et al., AlphaEvolve at scale, arXiv:2511.02864 — <a href="https://www.alphaxiv.org/abs/2511.02864v1">alphaxiv.org/abs/2511.02864v1</a></li>
+          <li>Zhang et al., Generative Verifiers, arXiv:2408.15240（ICLR 2025）— <a href="https://arxiv.org/abs/2408.15240">arxiv.org/abs/2408.15240</a></li>
+          <li>Dughmi et al., Adaptive Generate-Rank-Verify, arXiv:2605.17609 — <a href="https://arxiv.org/html/2605.17609v3">arxiv.org/html/2605.17609v3</a></li>
+          <li>Toshniwal et al., OpenMathInstruct-2, ICLR 2025 — <a href="https://proceedings.iclr.cc/paper_files/paper/2025/file/302ce0673c00aee2cf84bb43d0117553-Paper-Conference.pdf">proceedings.iclr.cc（PDF）</a></li>
+          <li>Scaling Laws of Synthetic Data, COLM 2025, arXiv:2503.19551 — <a href="https://arxiv.org/pdf/2503.19551">arxiv.org/pdf/2503.19551</a></li>
+          <li>Borowiecki et al., To Mix or To Merge（多域 RLVR 预印本, 2026-02）— <a href="https://borowiecki.dev/pdf/2602.12566v1">borowiecki.dev/pdf/2602.12566v1</a></li>
+          <li>Oikonomou &amp; Raonic, PDE 发现中的验证器博弈, arXiv:2611.01334 — <a href="https://ai.info/paper/the-verifier-is-part-of-the-simulator-evidence-view-gaming-in-agentic-2611.01334">ai.info</a></li>
+          <li>Ma, SciencePRM, Stanford CS224R（2026）— <a href="https://cs224r.stanford.edu/projects/pdfs/Zijian%20(Carl)%20Ma%20submission_416288476/cs224r_final_report_2026.pdf">cs224r.stanford.edu（PDF）</a></li>
+          <li>Meta AI, ESMFold / Metagenomic Atlas — <a href="https://ai.meta.com/blog/protein-folding-esmfold-metagenomics/">ai.meta.com</a></li>
+          <li>Microsoft, Discovery / Genesis 承诺（2026-07）— <a href="https://www.microsoft.com/en-us/microsoft-cloud/blog/us-government/2026/07/22/powering-americas-genesis-mission-microsofts-commitment-to-scientific-discovery/">microsoft.com</a></li>
+          <li>Tao 关于数学与 AI 的立场综述 — <a href="https://www.tangential.ch/blog/from-proof-scarcity-to-proof-abundance-terence-tao-on-mathematics-and-ai">tangential.ch</a></li>
+          <li>RLVR/GRPO 谱系综述 — <a href="https://github.com/bettyguo/awesome-reasoning-models-theory/blob/HEAD/chapters/05-rl-for-reasoning.md">github.com/bettyguo</a>；DeepSeek-R1 结果综述 — <a href="https://ai.noblerworks.com/papers/language-models/26-deepseek-r1/summary/">ai.noblerworks.com</a></li>
+          <li>二手聚合（AI4Science 时间线与辩论背景）：<a href="https://contentlora.com/events/ai-for-science-tracker">contentlora.com 追踪器</a>、<a href="https://contentlora.com/wiki/self-driving-labs">自驱动实验室与 A-Lab 更正</a>、<a href="https://www.contentlora.com/analysis/ai-materials-discovery-debate">材料发现之争</a>、<a href="https://sciencediscovery.ai/news/ai-model-accelerates-discovery-of-novel-materials/">MatterGen 报道</a></li>
+          <li>RLVR 局限的二手综述（原始论文未打开）：<a href="https://neurogenesys.ai/academy/reasoning-and-rl/what-rl-buys">neurogenesys.ai</a></li>
+        </ul>
+      </section>
+
+      <footer>
+        <p>本页内容来自 2026 年 12 月 1 日的深度调研报告与同日 Gemini、ChatGPT 答复；标注"已核实"的为一手页面直接读取，"二手口径"与"未核实"按原文保留。Gemini 与 ChatGPT 两节为对其答复的归纳转述，判断与措辞归各自来源，不与调研的已核实结论混同。</p>
+      </footer>
+
+    </div>
+  </body>
+</html>

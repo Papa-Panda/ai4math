@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>AI4Math 可以做的事</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+
+      :root {
+        --bg: #fbfaf7;
+        --surface: #ffffff;
+        --surface-2: #f3f1ec;
+        --ink: #1c1a17;
+        --ink-2: #4c4741;
+        --ink-3: #7d766c;
+        --line: #e3ded4;
+        --accent: #a33327;
+        --accent-soft: #f7e9e6;
+        --teal: #1f6f5c;
+        --teal-soft: #e6f1ed;
+        --amber: #96660f;
+        --amber-soft: #f6eeda;
+        --bar-done: #b9b2a4;
+        --bar-open: #a33327;
+        --shadow: 0 1px 2px rgba(28,26,23,.05), 0 8px 24px rgba(28,26,23,.05);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #16140f;
+          --surface: #201d17;
+          --surface-2: #2a261e;
+          --ink: #ece7dd;
+          --ink-2: #c4bcad;
+          --ink-3: #948b7c;
+          --line: #3a352b;
+          --accent: #e0785f;
+          --accent-soft: #3a241f;
+          --teal: #6fc3ab;
+          --teal-soft: #1d2f29;
+          --amber: #d9ab4e;
+          --amber-soft: #332a17;
+          --bar-done: #6d6656;
+          --bar-open: #e0785f;
+          --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Noto Sans SC", -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+        font-size: 16px;
+        line-height: 1.75;
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px 80px; }
+      h1, h2, h3 { font-family: "Noto Serif SC", "Songti SC", serif; line-height: 1.35; }
+      a { color: var(--accent); text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+
+      /* ---------- header ---------- */
+      header { padding: 44px 0 8px; }
+      .kicker {
+        font-size: 13px; letter-spacing: .14em; color: var(--accent);
+        font-weight: 700; margin: 0 0 14px;
+      }
+      h1 { font-size: clamp(30px, 6vw, 44px); font-weight: 900; margin: 0 0 16px; }
+      .lede { font-size: 17.5px; color: var(--ink-2); margin: 0 0 10px; max-width: 46em; }
+      .lede strong { color: var(--ink); }
+      .meta-line { font-size: 13px; color: var(--ink-3); margin-top: 14px; }
+
+      /* ---------- nav ---------- */
+      nav.toc {
+        position: sticky; top: 0; z-index: 20;
+        background: color-mix(in srgb, var(--bg) 88%, transparent);
+        backdrop-filter: blur(8px);
+        margin: 26px -20px 0; padding: 10px 20px;
+        border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+        display: flex; gap: 8px; flex-wrap: wrap;
+      }
+      nav.toc a {
+        color: var(--ink-2); font-size: 14px; font-weight: 500;
+        padding: 8px 14px; min-height: 38px; display: inline-flex; align-items: center;
+        border-radius: 999px; border: 1px solid var(--line); background: var(--surface);
+      }
+      nav.toc a:hover { text-decoration: none; border-color: var(--accent); color: var(--accent); }
+      nav.toc a.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+      @media (prefers-color-scheme: dark) { nav.toc a.active { color: #1c130e; } }
+
+      section { padding-top: 52px; }
+      .sec-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 8px; }
+      .sec-num { font-family: "IBM Plex Mono", monospace; color: var(--accent); font-size: 15px; font-weight: 500; }
+      h2 { font-size: clamp(23px, 4.5vw, 30px); font-weight: 700; margin: 0; }
+      .sec-sub { color: var(--ink-2); margin: 6px 0 24px; max-width: 44em; }
+
+      /* ---------- stat strip ---------- */
+      .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 22px 0 6px; }
+      .stat {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+        padding: 16px 18px; box-shadow: var(--shadow);
+      }
+      .stat .big { font-family: "Noto Serif SC", serif; font-size: 27px; font-weight: 900; line-height: 1.2; }
+      .stat .big em { font-style: normal; color: var(--accent); }
+      .stat .cap { font-size: 13.5px; color: var(--ink-2); margin-top: 6px; line-height: 1.55; }
+      .stat .src { font-size: 12px; color: var(--ink-3); margin-top: 6px; }
+
+      /* ---------- chart ---------- */
+      .chart-card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+        padding: 22px 22px 14px; box-shadow: var(--shadow); margin-top: 18px;
+      }
+      .chart-card h3 { margin: 0 0 4px; font-size: 18px; }
+      .chart-card .note { font-size: 13px; color: var(--ink-3); margin: 0 0 10px; }
+      .legend { display: flex; gap: 20px; font-size: 13px; color: var(--ink-2); margin: 6px 0 4px; flex-wrap: wrap; }
+      .legend span::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 7px; vertical-align: -1px; }
+      .legend .lg-done::before { background: var(--bar-done); }
+      .legend .lg-open::before { background: var(--bar-open); }
+      svg text { font-family: "Noto Sans SC", sans-serif; }
+      .chart-foot { font-size: 12.5px; color: var(--ink-3); border-top: 1px solid var(--line); padding-top: 10px; margin-top: 6px; }
+
+      /* ---------- timeline ---------- */
+      .timeline { margin: 26px 0 0; padding: 0; list-style: none; }
+      .timeline li {
+        display: grid; grid-template-columns: 108px 1fr; gap: 16px;
+        padding: 13px 0; border-bottom: 1px solid var(--line);
+      }
+      .timeline li:last-child { border-bottom: none; }
+      .timeline .when { font-family: "IBM Plex Mono", monospace; font-size: 13.5px; color: var(--accent); padding-top: 3px; white-space: nowrap; }
+      .timeline .what { font-size: 15px; color: var(--ink-2); }
+      .timeline .what strong { color: var(--ink); }
+      @media (max-width: 560px) {
+        .timeline li { grid-template-columns: 1fr; gap: 2px; }
+      }
+
+      /* ---------- open problems ---------- */
+      .problem {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+        padding: 24px 26px; margin-bottom: 16px; box-shadow: var(--shadow);
+      }
+      .problem h3 { font-size: 19px; margin: 0 0 4px; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+      .problem h3 .tag { font-family: "IBM Plex Mono", monospace; font-size: 13px; color: var(--accent); font-weight: 500; }
+      .verdict {
+        display: inline-block; font-size: 12.5px; font-weight: 700; padding: 3px 10px;
+        border-radius: 999px; margin-left: auto; white-space: nowrap;
+      }
+      .verdict.open { background: var(--accent-soft); color: var(--accent); }
+      .verdict.hot { background: var(--amber-soft); color: var(--amber); }
+      .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 12px; }
+      @media (max-width: 640px) { .cols { grid-template-columns: 1fr; } }
+      .cols h4 { font-size: 13px; letter-spacing: .08em; margin: 0 0 8px; color: var(--ink-3); font-family: "Noto Sans SC", sans-serif; font-weight: 700; }
+      .cols ul { margin: 0; padding-left: 18px; font-size: 14.5px; color: var(--ink-2); }
+      .cols li { margin-bottom: 6px; }
+      .cols li strong { color: var(--ink); }
+      .problem .why { margin: 14px 0 0; font-size: 14.5px; color: var(--ink-2); border-top: 1px dashed var(--line); padding-top: 12px; }
+      .problem .why strong { color: var(--accent); }
+
+      /* ---------- projects ---------- */
+      .project {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+        padding: 28px 30px; margin-bottom: 20px; box-shadow: var(--shadow);
+        position: relative; overflow: hidden;
+      }
+      .project::before {
+        content: attr(data-rank); position: absolute; right: 14px; top: -18px;
+        font-family: "Noto Serif SC", serif; font-size: 110px; font-weight: 900;
+        color: var(--surface-2); line-height: 1; z-index: 0;
+      }
+      .project > * { position: relative; z-index: 1; }
+      .project .rankline { font-size: 13px; font-weight: 700; letter-spacing: .1em; color: var(--accent); margin: 0 0 6px; }
+      .project h3 { font-size: clamp(20px, 4vw, 25px); margin: 0 0 10px; max-width: 24em; }
+      .project .rq { font-size: 16px; color: var(--ink); margin: 0 0 16px; max-width: 42em; }
+      .project .rq::before { content: "研究问题 — "; font-weight: 700; color: var(--accent); font-size: 14px; }
+      .pgrid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 22px; }
+      @media (max-width: 680px) { .pgrid { grid-template-columns: 1fr; } }
+      .pgrid h4 { font-size: 13px; letter-spacing: .08em; color: var(--ink-3); margin: 0 0 8px; font-family: "Noto Sans SC", sans-serif; font-weight: 700; }
+      .pgrid ol, .pgrid ul { margin: 0; padding-left: 20px; font-size: 14.5px; color: var(--ink-2); }
+      .pgrid li { margin-bottom: 7px; }
+      .pgrid li strong { color: var(--ink); }
+      .fit {
+        margin-top: 18px; background: var(--teal-soft); border-radius: 10px; padding: 14px 18px;
+        font-size: 14.5px; color: var(--ink-2);
+      }
+      .fit strong { color: var(--teal); }
+      .fit p { margin: 0; }
+
+      /* ---------- avoid / caveats ---------- */
+      .avoid-list { list-style: none; margin: 0; padding: 0; }
+      .avoid-list li {
+        display: grid; grid-template-columns: 1fr 1.4fr; gap: 6px 22px;
+        padding: 14px 0; border-bottom: 1px solid var(--line);
+      }
+      .avoid-list li:last-child { border-bottom: none; }
+      .avoid-list .a-name { font-weight: 700; font-size: 15px; }
+      .avoid-list .a-why { color: var(--ink-2); font-size: 14.5px; }
+      @media (max-width: 640px) { .avoid-list li { grid-template-columns: 1fr; } }
+
+      .caveats { background: var(--surface-2); border-radius: 12px; padding: 22px 26px; }
+      .caveats ul { margin: 0; padding-left: 20px; font-size: 14.5px; color: var(--ink-2); }
+      .caveats li { margin-bottom: 8px; }
+      .caveats li strong { color: var(--ink); }
+
+      footer { margin-top: 56px; border-top: 1px solid var(--line); padding-top: 22px; font-size: 13.5px; color: var(--ink-3); }
+      footer h3 { font-size: 16px; color: var(--ink); margin: 0 0 10px; }
+      footer ul { margin: 0 0 14px; padding-left: 18px; }
+      footer li { margin-bottom: 5px; }
+      .verified { color: var(--teal); font-weight: 700; font-size: 12px; }
+      .indexed { color: var(--amber); font-weight: 700; font-size: 12px; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <header>
+        <p class="kicker">AI4MATH 方向调研</p>
+        <h1>AI4Math 具体可以做啥</h1>
+        <p class="lede">一句话结论：到 2026 年底，<strong>竞赛数学作为头条前沿已经结束</strong>——IMO 金牌成了常规操作，AIME、MATH、MiniF2F 全部饱和；但<strong>研究级数学远没有</strong>：FrontierMath Tier 1–3 只有约 40–52%，研究引理证明 pass@1 约 10–15%，开放式证明的步骤级验证直接崩塌（ProcessBench 78.3 → Hard2Verify 37.3）。</p>
+        <p class="lede">瓶颈已经从「生成」转移到<strong>验证、理论与测量</strong>：规则验证器会拒掉约 14% 的正确答案，模型验证器在 RL 里可被 hack，Lean 编译通过不等于形式化证明说的就是英文原命题，合成数据可能只教会模型「这一批题」而不是「这一族题」。而这恰好是你手里三张牌——Stanford 分析/概率/PDE 的数学判断、Meta 规模的 RLVR 与 infra、Gao–Bi 的 theory-in-context 论文加上在建的 mid-training 数学语料管线——能同时打出去的地方。</p>
+        <p class="meta-line">基于 2026 年 11 月 30 日完成的深度调研；标注「已核查」的数字为当日打开原文核对，其余为检索索引/二手汇总，引用时见文末说明。</p>
+      </header>
+
+      <nav class="toc" id="toc">
+        <a href="#frontier">前沿现状</a>
+        <a href="#problems">五个开放问题</a>
+        <a href="#projects">五个项目（排名）</a>
+        <a href="#avoid">避开清单</a>
+        <a href="#caveats">未核实项</a>
+      </nav>
+
+      <!-- ============ 1. FRONTIER ============ -->
+      <section id="frontier">
+        <div class="sec-head"><span class="sec-num">01</span><h2>前沿现状：饱和的和没饱和的</h2></div>
+        <p class="sec-sub">赢家模式在两个文化里已经收敛：<strong>神经符号</strong>——LLM 提出、符号引擎验证、搜索补齐差距。后训练配方（SFT 冷启动 → 大规模 RLVR/GRPO → 拒绝采样 → 混合 RL）也基本定型。没定型的，是回路里的验证器，以及该喂给它什么数据。</p>
+
+        <div class="chart-card">
+          <h3>基准分数：哪些已经测不出东西了</h3>
+          <p class="note">前沿系统在各数学基准上的最佳成绩（%，越高越好）。灰 = 已饱和，只配做 sanity check；红 = 仍有区分度。</p>
+          <div class="legend"><span class="lg-done">已饱和</span><span class="lg-open">仍有区分度</span></div>
+          <svg viewBox="0 0 720 356" width="100%" role="img" aria-label="数学基准饱和程度条形图：GSM8K、MATH-500、AIME、MiniF2F 接近满分，FrontierMath 约 40–52%，LemmaBench 约 10–15%">
+            <!-- gridlines: plot x from 190 to 670 => 480px = 100% -->
+            <g stroke="var(--line)" stroke-width="1">
+              <line x1="190" y1="16" x2="190" y2="316"/>
+              <line x1="310" y1="16" x2="310" y2="316"/>
+              <line x1="430" y1="16" x2="430" y2="316"/>
+              <line x1="550" y1="16" x2="550" y2="316"/>
+              <line x1="670" y1="16" x2="670" y2="316"/>
+            </g>
+            <g fill="var(--ink-3)" font-size="12" text-anchor="middle">
+              <text x="190" y="334">0%</text>
+              <text x="310" y="334">25%</text>
+              <text x="430" y="334">50%</text>
+              <text x="550" y="334">75%</text>
+              <text x="670" y="334">100%</text>
+            </g>
+            <!-- rows: y start 24, step 42, bar height 24 -->
+            <g font-size="13.5" fill="var(--ink)">
+              <text x="182" y="41" text-anchor="end">GSM8K</text>
+              <rect x="190" y="24" width="466" height="24" rx="4" fill="var(--bar-done)"/>
+              <text x="664" y="41" text-anchor="end" fill="var(--ink)" font-weight="700">90% 后段</text>
+
+              <text x="182" y="83" text-anchor="end">MATH-500</text>
+              <rect x="190" y="66" width="475" height="24" rx="4" fill="var(--bar-done)"/>
+              <text x="673" y="83" font-weight="700">&gt;99%</text>
+
+              <text x="182" y="125" text-anchor="end">AIME 2025</text>
+              <rect x="190" y="108" width="480" height="24" rx="4" fill="var(--bar-done)"/>
+              <text x="678" y="125" font-weight="700">97–100%</text>
+
+              <text x="182" y="167" text-anchor="end">MiniF2F（形式证明）</text>
+              <rect x="190" y="150" width="478" height="24" rx="4" fill="var(--bar-done)"/>
+              <text x="676" y="167" font-weight="700">99.6%</text>
+
+              <text x="182" y="209" text-anchor="end">FrontierMath Tier 1–3</text>
+              <rect x="190" y="192" width="252" height="24" rx="4" fill="var(--bar-open)"/>
+              <text x="450" y="209" font-weight="700">52.4%</text>
+
+              <text x="182" y="251" text-anchor="end">FrontierMath Tier 4</text>
+              <rect x="190" y="234" width="190" height="24" rx="4" fill="var(--bar-open)"/>
+              <text x="388" y="251" font-weight="700">39.6%</text>
+
+              <text x="182" y="293" text-anchor="end">LemmaBench</text>
+              <rect x="190" y="276" width="60" height="24" rx="4" fill="var(--bar-open)"/>
+              <text x="258" y="293" font-weight="700">10–15% pass@1（研究引理）</text>
+            </g>
+          </svg>
+          <p class="chart-foot">FrontierMath：GPT-5.5 Pro 52.4%（Tier 1–3，2026 年 4 月）、Tier 4 于同日 39.6%——Epoch AI 独立运行的数字；2026 年下半年聚合站宣称的 Tier 4「97.6–100%」是公司自报，未经独立复现，不要当定论引用。LemmaBench（2026 年 11 月）：从近期 arXiv 论文抽取的引理，SOTA 约 10–15% pass@1。来源见文末。</p>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <div class="big">86% <em>召回</em></div>
+            <div class="cap">规则验证器（verl / Qwen-Math / Math-Verify）精度 &gt;99%，但平均召回只有 86%——<strong>14% 的正确答案被判错</strong>，且策略越强、长 CoT 越多，误拒越严重。</div>
+            <div class="src">Huang et al., arXiv:2505.22203 · 已核查</div>
+          </div>
+          <div class="stat">
+            <div class="big">78.3 <em>→ 37.3</em></div>
+            <div class="cap">最强开源 PRM（Qwen2.5-Math-PRM-72B）从 ProcessBench 到 Hard2Verify 的崩塌。在 ProcessBench 上 60%+ 的模型，到开放式证明验证上<strong>过不了 20%</strong>。</div>
+            <div class="src">Hard2Verify, ACL 2026 · 已核查</div>
+          </div>
+          <div class="stat">
+            <div class="big">31.6% <em>→ 4.5%</em></div>
+            <div class="cap">Nemotron IMO 审计 300 份证明的误收率：base 31.6%、RL 后 12.4%、SFT 4.5%；即便 16/16 全票通过的评审团仍有 1.1% 误收，且验证器与独立评审团在第 3、6 题上<strong>共同多给了 2 分</strong>——模型验证存在共享盲区。</div>
+            <div class="src">Nemotron IMO, arXiv:2609.10712 · 已核查</div>
+          </div>
+          <div class="stat">
+            <div class="big">11.5% <em>vs 28.6%</em></div>
+            <div class="cap">FormalTCS：最佳模型把自然语言命题翻成形式陈述只有 11.5%，而给定人类写好的形式陈述、pass@8 证明有 28.6%。<strong>瓶颈是自动形式化，不是证明本身。</strong></div>
+            <div class="src">FormalTCS, arXiv:2608.20153 · 索引</div>
+          </div>
+        </div>
+
+        <ul class="timeline">
+          <li><span class="when">2025-01</span><span class="what"><strong>DeepSeek-R1</strong>：纯 RLVR/GRPO 达到 o1 级，AIME 2024 pass@1 79.8%——RLVR 配方从此成为标准件。</span></li>
+          <li><span class="when">2025-07</span><span class="what"><strong>IMO 2025</strong>：Gemini Deep Think 35/42 官方判分金牌（自然语言）；Seed-Prover 形式化验证 6 题中 5 题。</span></li>
+          <li><span class="when">2026-09</span><span class="what"><strong>Nemotron 开源 IMO 金牌配方</strong>：IMO 2026 拿 30/42（金牌线 29），无形式证明器、无工具、无联网；SFT+RL 检查点 + 生成-验证-修正回路全部公开。</span></li>
+          <li><span class="when">2026-10</span><span class="what"><strong>Bastounis 等《Navier–Stokes Lost in Translation》</strong>：Lean 验证 ≠ 忠实的形式化——自动形式化可以悄悄强化假设、改定义、证另一个定理；他们论证忠实翻译的难度是 SCI = ∞。</span></li>
+          <li><span class="when">2026-11</span><span class="what"><strong>黎曼猜想 Lean 证明发布</strong>（11 月 20–21 日）：约 1700 万行，Lean/Mathlib 联合声明同时认证陈述与证明，独立检查器接受；但尚无人类可读的写本，Clay 奖未定。</span></li>
+          <li><span class="when">2026-11-25</span><span class="what"><strong>Gao &amp; Bi《What Is a Theory Worth to an LLM Solver?》</strong>（arXiv:2611.34751）——你自己的论文，是下面方向 (a) 的当前 SOTA。</span></li>
+        </ul>
+      </section>
+
+      <!-- ============ 2. OPEN PROBLEMS ============ -->
+      <section id="problems">
+        <div class="sec-head"><span class="sec-num">02</span><h2>五个开放问题：前沿做到哪，还差什么</h2></div>
+        <p class="sec-sub">这五个方向是调研逐项核对后的判断：都真开放、人都不多，且都落在「验证 / 理论 / 测量」这条主线上。</p>
+
+        <div class="problem">
+          <h3><span class="tag">(a)</span>理论归纳与合并：模型「拥有一个理论」是什么意思<span class="verdict open">真开放 · 人少</span></h3>
+          <div class="cols">
+            <div>
+              <h4>前沿已做到（你的论文）</h4>
+              <ul>
+                <li>长度匹配协议下，给 Qwen3-14B 正确的理论，pattern 等待时间问题 pass@1 从 <strong>0.37 → 0.83</strong>，正确解的中位 token 从 10.2k 降到 6.3k；同长度的例题没有这个效果。</li>
+                <li>用未发表定理「种植」自定义概率族分离归纳与回忆：强模型恢复 oracle 增益的 <strong>60%（F1）、48%（F3）</strong>；F2 几乎为零——它找到了对的形式（转移矩阵），但没找到让它可计算的<strong>条件</strong>（轨道条件，R = 0.003）。</li>
+                <li>合并多份归纳笔记恢复经典族 oracle 增益的 <strong>61%</strong>，高于最好的单份笔记（47%）。</li>
+              </ul>
+            </div>
+            <div>
+              <h4>仍然开放</h4>
+              <ul>
+                <li><strong>从上下文到权重/库</strong>：没人闭合过「归纳 → 验证 → 存为可复用库条目 → 跨族检索合并 → 再训练」这条回路。DreamCoder/LILO 做过库学习，但只在玩具 DSL 和代码上；数学理论是陈述 + 条件 + 可计算程序 + 适用范围，F2 的失败恰恰是丢了条件。</li>
+                <li><strong>「拥有理论」的可证伪定义</strong>：现有代理指标（pass@1 增益、token 节省、恢复比 R）混淆了回忆、搜索与理解。更锋利的操作化是迁移三件套：新参数下能解、条件被违反时恰好在陷阱题上失败、能与第二个理论组合。</li>
+                <li><strong>合并的代数</strong>：子规则并集、两份笔记矛盾时如何消解、如何丢弃一份自信但错误的公式——没有形式化刻画。</li>
+                <li><strong>规模依赖</strong>：oracle 增益随 solver/预算增大而消失（+0.46 → +0.26 → +0.07）。理论到底只是小模型的省算力装置，还是能解锁任何预算都解不出的题？决定性实验还没人做——需要一个理论是<em>必需</em>而非<em>提效</em>的问题族。</li>
+              </ul>
+            </div>
+          </div>
+          <p class="why"><strong>判断：</strong>真开放、人薄，而且 SOTA 就是你自己的论文——这是少有的「续作即定义子领域」的窗口。</p>
+        </div>
+
+        <div class="problem">
+          <h3><span class="tag">(b)</span>证明验证：超越最终答案检查的 RLVR 验证器<span class="verdict hot">最锋利的缺口</span></h3>
+          <div class="cols">
+            <div>
+              <h4>前沿已做到</h4>
+              <ul>
+                <li>形式侧：Lean 内核检查在小可信核条件下是可靠的——编译通过、无 <span class="mono">sorry</span>、无额外公理，即是<em>形式陈述</em>的证明。MiniF2F ~99%，PutnamBench 最高 70%（Hilbert）。</li>
+                <li>非正式步骤级：ProcessBench 是标准（3,400 个专家标注案例、最早错误定位 F1）；新方法 ScalePRM、TIPS（报告称 4B 模型 + 3.2k 轨迹达 85.2 F1）、FoVer（用 Z3/Isabelle 形式验证合成 PRM 数据）都在推进。</li>
+                <li>ReProbe（ACL 2026）：用冻结 LLM 隐状态上的 &lt;10M 探针替代 1.5–8B PRM，效果相当或更好。</li>
+              </ul>
+            </div>
+            <div>
+              <h4>仍然开放</h4>
+              <ul>
+                <li><strong>Hard2Verify 崩塌</strong>：开放式证明里，一步需要的是「被充分支撑」而不只是「不错」；ProcessBench 测的是短答案题的首错定位，测不了这个。<strong>目前没有开源验证器擅长前沿开放式证明验证。</strong></li>
+                <li><strong>语义保真</strong>：编译通过的 Lean 证明可能证的不是英文原命题（强化假设、偷换定义）。除了比较器工具、公理扫描和人工阅读，<strong>没有标准、可扩展的审计方法</strong>。这是比 (e) 高一层的验证器可靠性问题。</li>
+                <li><strong>瓶颈在自动形式化</strong>：FormalTCS 翻译 11.5% vs 证明 28.6%；幻觉 Mathlib 标识符、类型推断/强制转换失败仍未解。</li>
+                <li><strong>稠密奖励真能帮 RL 吗</strong>：PRM 测的是「这步能否通向正确答案」，不是「这步对不对」；拿它当奖励会训出「看起来像样」的推理。FoVer 等改进的是标签，还没在前沿规模上改进 RL 结果。</li>
+              </ul>
+            </div>
+          </div>
+          <p class="why"><strong>判断：</strong>开放、高杠杆，且直接接在 Nemotron 自己的发现下游——一个对开放式证明可靠的验证器，是 RLVR 下一步缺的那块拼图。</p>
+        </div>
+
+        <div class="problem">
+          <h3><span class="tag">(c)</span>合成数学数据与训练回路<span class="verdict open">通用层拥挤 · 理论层开放</span></h3>
+          <div class="cols">
+            <div>
+              <h4>前沿已做到</h4>
+              <ul>
+                <li>规模：OpenMathInstruct-1（180 万对）、NuminaMath-CoT（86 万+）、Nemotron-CC-Math（133B token 预训练语料，8B 模型受控实验 +4.8 到 +12.6）。标准管线：收集 → 过滤/去重/去污染 → LLM 推理标注 → 判官验证。</li>
+                <li>合成替代开始被<em>测量</em>而非假设：Synthetic Substitution Gap 项目用 5,000 个 NuminaMath 种子生成 5,000 对 GPT-5.4 合成题，自动质量策略只接受了 <strong>2,838/5,000</strong>；作者明确警告：自动接受 ≠ 真值有效，求解器一致性会拒掉有效难题、放行生成器与求解器的相关性错误。</li>
+              </ul>
+            </div>
+            <div>
+              <h4>仍然开放</h4>
+              <ul>
+                <li><strong>质量/可学性/信号，而非数量</strong>：一道合成题是否<em>教会</em>了什么，没有公认指标——太易或太难在 GRPO 里都是零优势，答案错是负信号，生成器与求解器同错是最隐蔽的毒。</li>
+                <li><strong>从理论生成，而非从种子改写</strong>：现有合成几乎全是已有题目的改写/变异；几乎没人从<em>定理/教材章节</em>出发、带着可验证推导生成问题族——这正是 mid-training 教材/论文语料能做的，也是 Gao–Bi 种植族的放大版。</li>
+                <li><strong>抗改写的去污染</strong>：函数式变体（Putnam-AXIOM 式程序化扰动）是对的思路，但管线很少例行地「在变体上训、在留出变体上测」。</li>
+                <li><strong>飞轮的测量问题</strong>：增益到底来自这批数据、还是基座模型/更多算力？固定算力的消融很少有人做（Nemotron-CC-Math 是例外）。</li>
+              </ul>
+            </div>
+          </div>
+          <p class="why"><strong>判断：</strong>「再造 100 万道合成题」已拥挤；「理论条件化、可验证生成、按可学性筛选」这一层还空着——而你的 mid-training 管线正好坐在这层上。</p>
+        </div>
+
+        <div class="problem">
+          <h3><span class="tag">(d)</span>测量真理解 vs 记住的解题套路<span class="verdict open">所有方向的使能层</span></h3>
+          <div class="cols">
+            <div>
+              <h4>前沿已做到</h4>
+              <ul>
+                <li>差距已被演示：Putnam-AXIOM（522 题 + 100 函数变体）上 o1-preview 从 41.9% 在配对变体上掉 <strong>19.6 个百分点</strong>，19 个模型里 18 个下降；ASyMOB 扰动平均降幅 −50.4%。</li>
+                <li>污染能解释一部分 RL 结果：《Reasoning or Memorization?》（AAAI-26）在无泄漏生成器上证明：只有<em>准确</em>的奖励能超过基座——随机/错误奖励不行。这给 2025 年一波「随机奖励也有效」的说法判了刑。</li>
+                <li>RLVR 泛化失败被干净地隔离：合成反演函数族上分布内 ~91%，最难的长度迁移掉到 <strong>6%</strong>，轨迹从推导切换成暴力枚举——「学会了这一批，没学会这一族」。</li>
+              </ul>
+            </div>
+            <div>
+              <h4>仍然开放</h4>
+              <ul>
+                <li><strong>没有标准的「理解」指标</strong>：扰动鲁棒性、变体差距、陷阱表现、理论迁移各在一篇论文里，没有一个成为与准确率并列报告的基准。</li>
+                <li><strong>缺理论消融诊断</strong>：Gao–Bi 的设计（oracle 理论 vs 无理论 vs 无关理论 vs 例题，长度匹配）是对「能力是否由理论中介」的<em>因果</em>检验，还没被推广成评测套件：每道基准题，使它可解的最小理论是什么，模型有没有？</li>
+                <li><strong>规模化无污染评测</strong>：新题基准（Nemotron-IMO-Bench 200 题、FrontierMath 14 道真未解题）贵而小。用参数族 + 陷阱无限生成新实例是可扩展的答案，但没人给<em>研究级</em>数学（分析/PDE/概率）建过——那是你的主场。</li>
+              </ul>
+            </div>
+          </div>
+          <p class="why"><strong>判断：</strong>开放，且是其余所有方向的使能基础设施——没有它，每一个 RLVR/合成数据的主张都不可信。</p>
+        </div>
+
+        <div class="problem">
+          <h3><span class="tag">(e)</span>数学 RLVR 的奖励 hacking 与验证器可靠性<span class="verdict hot">开放且紧迫</span></h3>
+          <div class="cols">
+            <div>
+              <h4>前沿已做到（证据已定量）</h4>
+              <ul>
+                <li>Huang et al.（已核查）：规则验证器召回 86%（见上）；模型验证器静态召回 84% → 92%，有的能给 RL +2.3 分，但<strong>有的极易被 hack</strong>——训练奖励涨、oracle 奖励不涨。「分类准确率不代表抗 hacking 能力。」</li>
+                <li>对抗探针：<strong>所有生成式验证器</strong>（微调与否）都能被空字符/乱码等模式轻易骗过；判别式验证器更鲁棒。</li>
+                <li>修正理论：Cai et al. 把验证器建模为非对称 FN/FP 的随机信道，给出 GRPO 的后向（去偏梯度）与前向（只需 FN 率的重加权）修正；在线估计 FN 的轻量验证器超过 SOTA。</li>
+                <li>Nemotron 的 IMO 运行是顶端的现场演示：验证器与独立评审团共享盲区，全票通过仍误收。</li>
+              </ul>
+            </div>
+            <div>
+              <h4>仍然开放</h4>
+              <ul>
+                <li><strong>在 RL 里鲁棒，而非 RL 前准确</strong>：静态准确与 RL 鲁棒性是两个性质，没有验证器被当作标准同时评这两项。需要的工件是一个红队框架：对抗模式、改写/格式迁移、一个专门训来 hack 验证器的策略，与静态 F1 并列报告。</li>
+                <li><strong>噪声感知 RL 成为默认</strong>：Cai 的修正还停在论文里，没进 verl/NeMo-RL 这类管线的默认路径。在线、按难度估计 FN/FP 并喂进优势函数，是工程 + 理论活。</li>
+                <li><strong>认证或弃权（certify-or-decline）</strong>：开放式证明的正确输出常是「无法验证」而非硬判 0/1；带校准弃权阈值的验证器、以及对弃权区别对待的 RLVR 奖励，几乎没人探索。</li>
+                <li><strong>答案之上的可靠性</strong>：答案对但证明错（Hard2Verify 的前提）、形式化空转（Bastounis）、判官被 hack（Huang）——分层验证器（规则 + 形式子目标 + 语义保真审计）没有参考实现。</li>
+              </ul>
+            </div>
+          </div>
+          <p class="why"><strong>判断：</strong>开放且紧迫——它是让其他一切 RLVR 增益不可信的瓶颈，也是你的 RLVR + 测量专长最直接就是稀缺技能的方向。</p>
+        </div>
+      </section>
+
+      <!-- ============ 3. PROJECTS ============ -->
+      <section id="projects">
+        <div class="sec-head"><span class="sec-num">03</span><h2>五个具体项目（按杠杆排名）</h2></div>
+        <p class="sec-sub">排名逻辑：(i) 直接建立在只有你有的资产上（种植理论方法、Meta 的 RLVR/infra、mid-training 语料、分析/PDE 判断）；(ii) 打的是已核实的瓶颈（验证/理论/测量），不是饱和基准；(iii) 在 Meta AAI 内既能出论文、又能落成基础设施。</p>
+
+        <article class="project" data-rank="1">
+          <p class="rankline">项目 #1 · 最高杠杆</p>
+          <h3>理论飞轮：归纳 → 验证 → 入库 → 再训练</h3>
+          <p class="rq">模型能不能像数学家积累工具箱那样<em>积累</em>理论——从一个问题族归纳出理论、验证它（代码，尽量 Lean）、连同条件与适用范围存进可复用库，再解<em>新</em>问题族时更快、甚至从不能到能——并且在迁移上打败上下文给理论？</p>
+          <div class="pgrid">
+            <div>
+              <h4>方法</h4>
+              <ol>
+                <li>从 Gao–Bi 的种植族（F1/F2/F3 + 经典族）出发，新增 3–4 个你主场领域的种植族——分析/概率/PDE 风味，如离散 PDE 的势/能量恒等式、鞅/耦合恒等式、谱隙条件——<strong>条件是 crux</strong>（F2 失败模式），定理要真、非平凡、能被精确代码检验，这需要强数学家的设计判断。</li>
+                <li>归纳器：代码门控的探索（Gao–Bi v2 的做法）产出候选理论 = 陈述 + 条件 + 可计算程序 + 适用范围/陷阱。验证器：对<em>陈述</em>本身用精确求解器 / Monte Carlo / Lean 子目标检验；条件失效的陷阱实例必须被预测为失败。</li>
+                <li>库：存已验证理论（嵌入 + 范围谓词）；检索/合并器扩展现有的 12 笔记合并——子规则并集、冲突消解、丢弃自信的错误公式——为新族拼出合并理论。</li>
+                <li>双路闭环：(a) 上下文路——库理论 vs oracle vs 无理论，在留出族上测恢复比 R；(b) 权重路——用 mid-training 语料管线把库理论 + 其问题族做 mid-training/SFT，再测新族上的 RLVR 样本效率。</li>
+              </ol>
+            </div>
+            <div>
+              <h4>成功长什么样</h4>
+              <ul>
+                <li>至少两个<em>新</em>族上 R ≥ 0.5（Gao–Bi 的预注册门槛）；</li>
+                <li>在一个理论<em>不是</em>从它归纳、而是由库条目组合出来的族上，迁移 R &gt; 0；</li>
+                <li>库中每个条目都经 Lean/代码验证且带陷阱；</li>
+                <li>指标齐全：R、迁移 R、token 节省、陷阱准确率（条件不满足时必须<em>不</em>套用）、合并质量 vs 最佳单笔记；</li>
+                <li>产出：一篇论文 + 一个公开的「种植理论」基准套件——定义这个子领域。</li>
+              </ul>
+            </div>
+          </div>
+          <div class="fit"><p><strong>为什么是你：</strong>种植定理方法是你的论文原创；设计分析里非平凡的种植定理需要概率/PDE 判断（通用 ML 研究者只会种玩具组合数学，通用数学家不会建代码门控归纳器和 RLVR 回路）；把库变成训练数据需要你的 mid-training 管线。这是 arXiv:2611.34751 的直系续作。</p></div>
+        </article>
+
+        <article class="project" data-rank="2">
+          <p class="rankline">项目 #2 · Hard2Verify 缺口</p>
+          <h3>Lean 接地的开放式证明过程验证器</h3>
+          <p class="rq">把每一步接地到形式子目标，能否让开放式证明的步骤级验证变可靠——把非正式证明拆成断言、逐个形式化并做<em>保真审计</em>、在 Lean/精确计算里 discharge——而这个验证器用作稠密 RLVR 奖励时，能否在留出题上打败只看结果的 RLVR，且不被 hack？</p>
+          <div class="pgrid">
+            <div>
+              <h4>方法</h4>
+              <ol>
+                <li>分解：Hilbert 式（非正式推理器提引理分解，形式证明器 discharge 子目标）——但<em>反过来用</em>：做分解的是验证器，不是求解器。</li>
+                <li>每一步三件套：(i) 形式化该步的断言；(ii) 保真审计——形式陈述 vs 英文步骤（比较器工具、公理/<span class="mono">sorry</span> 扫描、再让第二个模型<em>证伪</em>翻译：找形式断言的反例而它不是英文断言的反例，Bastounis 式）；(iii) 在 Lean/SymPy/精确代码里 discharge，或标记「未验证」——认证或弃权，不硬判 0/1。</li>
+                <li>用这些接地标签<em>蒸馏</em>出生成式 PRM/评论家（FoVer 式：形式工具当标注器），不用 MC  rollout、不用人工标签。</li>
+                <li>评测：Hard2Verify（目标是打穿最佳 PRM 的 37.3 上限，报告逐步 precision/recall 而非只报首错 F1）+ Nemotron-IMO-Bench 式新题；再用作 GRPO 稠密奖励，测 oracle 奖励（留出的人工/Lean 审计）与训练奖励的发散——即 Huang 的 hacking 检验。</li>
+              </ol>
+            </div>
+            <div>
+              <h4>成功长什么样</h4>
+              <ul>
+                <li>Hard2Verify 首错准确率显著高于最佳开源 PRM；</li>
+                <li>Nemotron 式 300 证明审计的误收率低于 SFT 验证器的 4.5%（同等召回下）；</li>
+                <li>一次 RLVR 运行中，稠密接地奖励在留出的<em>变体</em>题（Putnam-AXIOM 式）上打败只看结果的奖励，且训练奖励与 oracle 奖励无缺口。</li>
+              </ul>
+            </div>
+          </div>
+          <div class="fit"><p><strong>为什么是你：</strong>需要三种稀缺同时在场：知道一步证明<em>是什么意思</em>的数学判断（自动形式化恰恰死在分析/PDE 的步骤上）、把 PRM 当奖励用而不被 hack 的 RLVR 经验、在飞轮规模上跑 Lean + LLM 推理的 infra。纯形式方法的人会去建证明器，纯 RL 的人会去建 PRM——都不会把它接地到保真上。</p></div>
+        </article>
+
+        <article class="project" data-rank="3">
+          <p class="rankline">项目 #3 · 基础设施型</p>
+          <h3>噪声感知、抗 hacking 的 RLVR：把验证器当随机信道</h3>
+          <p class="rq">如果验证器是一个 FN/FP 非对称、且速率随策略变强而<em>变化</em>的噪声信道，能否在线修正 GRPO——以及，能否在把验证器托付为奖励之前，先用红队把它打到鲁棒？</p>
+          <div class="pgrid">
+            <div>
+              <h4>方法</h4>
+              <ol>
+                <li>给现有 RLVR 栈装仪表：按题目难度与训练步记录规则验证器的 FN 率（用判别式模型验证器 + Lean/代码复核被判错的样本）与 FP 率（对抗探针：空/乱码模式、格式迁移、改写——Huang 的框架）。</li>
+                <li>把 Cai et al. 的前向修正（只需 FN 率的重加权）与后向修正（去偏梯度）做成 GRPO 管线的钩子，与未修正版、带弃权的判别式验证器集成做对照。</li>
+                <li>红队回路：训一个<em>hacker 策略</em>，奖励就是骗过验证器；它的成功样本回灌验证器训练（验证器的对抗训练）；同时报告验证器的静态 F1 与 RL 鲁棒性（hacker 训练后的 oracle 奖励）。</li>
+                <li>落成基础设施：一个「验证器健康仪表盘」——按难度的 FN/FP、训练-vs-oracle 奖励缺口、被 hack 率——作为与准确率并列的标准 RLVR 指标。</li>
+              </ol>
+            </div>
+            <div>
+              <h4>成功长什么样</h4>
+              <ul>
+                <li>固定的一次数学 RLVR 运行中，修正后的 GRPO 在<em>留出、无污染</em>评测（RandomCalculation / 函数变体，不是 MATH-500）上以能通过 hacker 策略审计的边际打败未修正版；</li>
+                <li>仪表盘显示训练-vs-oracle 缺口随训练<em>收窄</em>而非张开；</li>
+                <li>一篇让「报告你的验证器 FN/FP 与被 hack 率」成为规范的论文。</li>
+              </ul>
+            </div>
+          </div>
+          <div class="fit"><p><strong>为什么是你：</strong>这是 Meta 规模的后训练工程 + 测量，不是新模型：需要真正 ship 过 GRPO/奖励建模/验证器 infra、能改训练回路的人。通用数学研究者跑不了这个实验；通用 RL 研究者不知道哪些验证器错误在数学上要紧。</p></div>
+        </article>
+
+        <article class="project" data-rank="4">
+          <p class="rankline">项目 #4 · 把现有工作变成飞轮</p>
+          <h3>理论条件化的合成数据：让 mid-training 管线自己转起来</h3>
+          <p class="rq">从教材/论文里的<em>定理</em>出发合成的数学数据——带参数问题族、陷阱、且解经过验证——在 mid-training 里每 token 教会的东西，是否比改写已有题目合成的数据更多？度量必须用<em>留出变体与新问题族</em>，而不是源基准。</p>
+          <div class="pgrid">
+            <div>
+              <h4>方法</h4>
+              <ol>
+                <li>从 mid-training 语料（教材/论文）抽取有<em>可计算推论</em>的定理（公式、恒等式、可检验实例的界）——先做分析/概率/PDE，你的判断负责过滤「真定理」与「有名引理」。</li>
+                <li>每个定理生成一个参数族：实例（采样参数）、陷阱（条件被违反）、解由精确代码/Lean 验证——<em>不</em>只靠 LLM 判官。</li>
+                <li>按可学性筛选：保留基座模型 K=8 rollout 通过率在中间区间的问题（把 Substitution Gap 未发表的 learnability profiling 做实）——剔掉太易（GRPO 零优势）与太难/大概率错的；去污染用函数变体切分（一块参数区训练、另一块测试）。</li>
+                <li>固定算力下与等量改写基线语料对照做 mid-train/RLVR，评测用 FrontierMath 式留出题、Putnam-AXIOM 变体、Gao–Bi 式迁移族。</li>
+              </ol>
+            </div>
+            <div>
+              <h4>成功长什么样</h4>
+              <ul>
+                <li>固定 token/算力下，理论条件化数据在留出变体、以及「用到同一定理的新族」迁移上打败改写数据；</li>
+                <li>一份可复用的公开消融：数据质量 × 筛选 × 验证，各自贡献多少；</li>
+                <li>语料本身成为 Meta 的资产。</li>
+              </ul>
+            </div>
+          </div>
+          <div class="fit"><p><strong>为什么是你：</strong>这是你<em>当前的工作</em>（从教材/论文建 mid-training 数学语料）变成一个研究问题：没人同时有语料管线和从它生成的种植理论方法。通用合成数据研究者只会改写 NuminaMath；你能从源头数学里生成。</p></div>
+        </article>
+
+        <article class="project" data-rank="5">
+          <p class="rankline">项目 #5 · 测量脊柱</p>
+          <h3>无污染的「理解」评测：给研究级数学建一把尺子</h3>
+          <p class="rq">一个<em>不可能</em>靠背题通过的基准长什么样——参数族 + 陷阱 + 理论消融臂 + 向未见参数的迁移，建在分析/概率/PDE 上——前沿模型在上面到底考多少分？</p>
+          <div class="pgrid">
+            <div>
+              <h4>方法</h4>
+              <ol>
+                <li>在你的领域建 10–15 个参数族，每个包含：一个定理、一个生成器、陷阱、一台精确检验器。</li>
+                <li>每个模型报告五项：(i) 准确率；(ii) 变体差距（原题 vs 函数变体）；(iii) 陷阱准确率；(iv) 理论消融增益（上下文给 oracle 理论 vs 不给——Gao–Bi 的因果检验）；(v) token 成本。</li>
+                <li>做成活基准：每次运行换新参数，像 Putnam-AXIOM 的无限流。</li>
+              </ol>
+            </div>
+            <div>
+              <h4>成功长什么样</h4>
+              <ul>
+                <li>一个前沿模型「准确率高、陷阱/迁移准确率低」的<em>大且可解释</em>的差距（如同 Putnam-AXIOM、ASyMOB 对竞赛数学做的那样）；</li>
+                <li>被至少一个其他实验室采纳为二级评测；</li>
+                <li>成为项目 #1–#4 的统一评测台。</li>
+              </ul>
+            </div>
+          </div>
+          <div class="fit"><p><strong>为什么排最后：</strong>它对<em>数学</em>的要求最高（在分析/PDE 里设计 10+ 个真、可检验、非平凡的问题族是研究者的判断活）、对 infra 的要求最低——作为独立项目杠杆低于会<em>用</em>它的 #1–#4。正确顺序是先把它做成 #1 的评测台，再独立成篇。</p></div>
+        </article>
+      </section>
+
+      <!-- ============ 4. AVOID ============ -->
+      <section id="avoid">
+        <div class="sec-head"><span class="sec-num">04</span><h2>避开清单：已拥挤或已解决</h2></div>
+        <p class="sec-sub">这些方向不是没价值，是边际贡献已经被磨平了——投入产出比输给上面任何一个项目。</p>
+        <ul class="avoid-list">
+          <li><span class="a-name">追 GSM8K / MATH / AIME / MiniF2F 的 SOTA</span><span class="a-why">已饱和（&gt;99% / ≈100% / 99.6%），增益就是噪声加污染。</span></li>
+          <li><span class="a-name">再做一个 IMO 金牌系统（正式或非正式）</span><span class="a-why">2026 年已有多个 42/42 与 30/42，配方开源（Nemotron）、权重开源的金牌也有（DeepSeek V4）；没有新的验证器/理论想法就没有边际贡献。</span></li>
+          <li><span class="a-name">在 NuminaMath / OpenMathInstruct 上跑通用 GRPO/SFT</span><span class="a-why">2025 上半年就有 20+ 个 R1 复刻，DAPO/GRPO 配方全公开；现在的区分度在数据质量与验证器，不在 RL 算法。</span></li>
+          <li><span class="a-name">通用合成题生成（改写种子、蒸馏前沿教师）</span><span class="a-why">数量问题已解决；Substitution Gap 显示约 43% 的 GPT-5.4 合成对连自动质量策略都过不了。没有验证 + 可学性筛选，就是噪声。</span></li>
+          <li><span class="a-name">一次性自动形式化（NL → Lean，只靠 prompt/微调）</span><span class="a-why">难点在陈述保真（FormalTCS 11.5%）；没有检索/REPL/审计的一次性生成已被走透且脆弱。</span></li>
+          <li><span class="a-name">用 MC rollout 在 MATH/GSM8K 上训 PRM</span><span class="a-why">ProcessBench 时代的配方，在 Hard2Verify 上崩塌（78.3 → 37.3）；rollout 标签测的是「能通向正确答案」，不是「这步对」。</span></li>
+          <li><span class="a-name">只凭 Lean 编译通过就宣称研究结果</span><span class="a-why">Navier–Stokes 事件之后，社区（Leiden 宣言、AGMAI、Bastounis 等）已把「只编译」视为不充分；有声誉风险。</span></li>
+        </ul>
+      </section>
+
+      <!-- ============ 5. CAVEATS ============ -->
+      <section id="caveats">
+        <div class="sec-head"><span class="sec-num">05</span><h2>未核实 / 存疑：引用前先看这里</h2></div>
+        <div class="caveats">
+          <ul>
+            <li><strong>2026 年 9 月之后的前沿模型分数</strong>（GPT-6 Astra、Claude Fable 5.x、GPT-5.5/5.6 等）在二手聚合站之间互相冲突（如 FrontierMath Tier 4：2026 年 4 月 39.6% vs 9–11 月聚合站宣称 97.6–100%）。本页没有从一手模型卡核实，引用任何单个数字前先查 Epoch AI 的 hub 或厂商卡。</li>
+            <li><strong>黎曼猜想</strong>：Lean/Mathlib 认证（2026-11-21）来自二手来源核实；人类的<em>理解</em>、Clay 奖、证明思想能否迁移，都还悬而未决。流传的「25 万页」是作者的玩笑。准确表述是「已形式验证，尚未被理解」。</li>
+            <li><strong>Navier–Stokes（OpenAI，2026-09）与 722 篇手稿批量发布（2026-10）</strong>：Lean 覆盖率有 ~42%（头条结果）与 ~22%（162/722）两种计数；多数手稿待专家评审，优先权/署名争议未决。不要引为「已解决」。</li>
+            <li><strong>Gao &amp; Bi（arXiv:2611.34751）本身</strong>：v1，2026-11-25，确认性实验是单模型（Qwen3-14B）、在作者自己的问题族上，截至 11 月 30 日无独立复现。数字是目前关于 theory-in-context 最好的证据，但<em>一般性</em>（其他 solver、其他领域）正是项目 #1 要检验的。</li>
+            <li><strong>TIPS / ScalePRM 的 ProcessBench 增益与 Hilbert 的 PutnamBench 70%</strong>：来自论文/二手汇总，未独立复跑；Hilbert 的数字依赖证明器 + 非正式推理器的组合与 PutnamBench 版本（660 vs 657 题）。</li>
+            <li><strong>Meta AAI 内部能 ship 什么</strong>：算力、数据、发表约束无法从外部核实；项目 #1–#4 默认能用到 mission 里所述的 mid-training 语料、RLVR infra 与 Meta 规模的 Lean 算力。</li>
+          </ul>
+        </div>
+      </section>
+
+      <footer>
+        <h3>主要来源</h3>
+        <ul>
+          <li><span class="verified">已核查</span> Gao &amp; Bi, <em>What Is a Theory Worth to an LLM Solver?</em>, arXiv:2611.34751 — <a href="https://thelatestinai.com/papers/2611.34751">thelatestinai.com/papers/2611.34751</a></li>
+          <li><span class="verified">已核查</span> Moshkov et al., <em>An Open Recipe for IMO Gold</em> (Nemotron), arXiv:2609.10712 — <a href="https://ai.info/paper/an-open-recipe-for-imo-gold-training-nemotron-for-olympiad-mathematics-2609.10712">ai.info 论文页</a></li>
+          <li><span class="verified">已核查</span> Huang et al., <em>From Accuracy to Robustness</em>, arXiv:2505.22203 — <a href="https://arxiv.org/html/2505.22203v2">arxiv.org/html/2505.22203v2</a></li>
+          <li><span class="verified">已核查</span> Pandit et al., <em>Hard2Verify</em>, ACL 2026 — <a href="https://aclanthology.org/2026.acl-long.1031.pdf">aclanthology.org/2026.acl-long.1031.pdf</a></li>
+          <li><span class="indexed">索引</span> Cai et al.（验证器噪声修正）, arXiv:2510.00915 — <a href="https://arxiv.org/abs/2510.00915v1">arxiv.org/abs/2510.00915v1</a>；FoVer, arXiv:2505.15960 — <a href="https://arxiv.org/html/2505.15960v3">arxiv.org/html/2505.15960v3</a></li>
+          <li><span class="indexed">索引</span> Bastounis et al., <em>Navier–Stokes Lost in Translation</em>, arXiv:2610.08144 — <a href="https://arxiv.org/html/2610.08144v1">arxiv.org/html/2610.08144v1</a></li>
+          <li><span class="indexed">索引</span> Nemotron-CC-Math, arXiv:2508.15096 — <a href="https://arxiv.org/abs/2508.15096">arxiv.org/abs/2508.15096</a>；Synthetic Substitution Gap 数据集 — <a href="https://huggingface.co/datasets/lhpku20010120/Synthetic-Math-RLVR">huggingface.co/datasets/lhpku20010120/Synthetic-Math-RLVR</a></li>
+          <li><span class="indexed">索引</span> FrontierMath 与基准汇总 — <a href="https://aiwiki.ai/wiki/frontiermath">aiwiki.ai/wiki/frontiermath</a></li>
+        </ul>
+        <p>调研完成于 2026 年 11 月 30 日。「已核查」= 当日打开原文页面核对；「索引」= 基于检索结果与二手聚合，未逐一打开原文。</p>
+      </footer>
+
+    </div>
+
+    <script>
+      // Scrollspy for the section nav
+      (function () {
+        var links = Array.prototype.slice.call(document.querySelectorAll('#toc a'));
+        var map = {};
+        links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+        if (!('IntersectionObserver' in window)) return;
+        var obs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) {
+              links.forEach(function (a) { a.classList.remove('active'); });
+              var a = map[e.target.id];
+              if (a) a.classList.add('active');
+            }
+          });
+        }, { rootMargin: '-30% 0px -60% 0px' });
+        ['frontier', 'problems', 'projects', 'avoid', 'caveats'].forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) obs.observe(el);
+        });
+      })();
+    </script>
+  </body>
+</html>

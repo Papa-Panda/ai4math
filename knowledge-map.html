@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>AI4Math 知识地图</title>
+<style>
+:root{
+  --bg:#f7f5f0; --surface:#fffdf8; --surface2:#efe9dc; --ink:#1a1e1c; --muted:#5c665f; --line:#d8d0bf;
+  --teal:#0f766e; --teal-soft:#d9ece8; --amber:#b45309; --amber-soft:#f7e8cf; --rust:#9a3412; --rust-soft:#f6ddd2;
+  --green:#166534; --green-soft:#dcead9; --radius:14px;
+  --font-sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --font-serif:"Noto Serif SC","Songti SC",Georgia,serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#121613; --surface:#1b211d; --surface2:#232a25; --ink:#ece7da; --muted:#a8b0a6; --line:#39423b;
+  --teal:#2dd4bf; --teal-soft:#173d38; --amber:#f0b35e; --amber-soft:#3d2f16; --rust:#f0997a; --rust-soft:#40251c;
+  --green:#7bc47f; --green-soft:#22351f; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-sans);line-height:1.65;font-size:16px}
+a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:3px;word-break:break-all}
+button,[role="button"],summary{min-height:40px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px 64px}
+header.hero{padding:40px 0 8px}
+.eyebrow{font-size:13px;letter-spacing:.14em;color:var(--teal);font-weight:700;text-transform:uppercase}
+h1{font-family:var(--font-serif);font-size:clamp(32px,6vw,52px);line-height:1.15;margin:10px 0 12px;font-weight:900}
+.lede{font-size:18px;color:var(--muted);max-width:760px;margin:0}
+.meta-row{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.chip{display:inline-flex;align-items:center;min-height:32px;padding:4px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-size:13px;color:var(--muted)}
+.chip b{color:var(--ink)}
+h2{font-family:var(--font-serif);font-size:clamp(24px,4vw,32px);margin:44px 0 6px;line-height:1.25}
+h2 .no{color:var(--teal);font-size:.65em;vertical-align:.35em;margin-right:8px}
+.sec-sub{color:var(--muted);margin:0 0 18px;max-width:780px}
+h3{font-size:17px;margin:0 0 6px}
+p{margin:8px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;margin:14px 0}
+.verdict{border-left:6px solid var(--teal);background:var(--teal-soft);border-radius:0 var(--radius) var(--radius) 0;padding:20px 22px;margin:22px 0}
+.verdict h2{margin-top:0;font-size:24px}
+.verdict p{margin:6px 0}
+.warn{border-left:6px solid var(--amber);background:var(--amber-soft);border-radius:0 var(--radius) var(--radius) 0;padding:16px 20px;margin:16px 0}
+.warn b{color:var(--amber)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:760px){.grid2,.grid3{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:table}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:var(--surface2);font-size:13px;letter-spacing:.03em}
+tr:last-child td{border-bottom:none}
+.table-wrap{overflow-x:auto;border-radius:var(--radius)}
+.badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12.5px;font-weight:700;white-space:nowrap}
+.b-highest{background:var(--rust-soft);color:var(--rust)}
+.b-high{background:var(--amber-soft);color:var(--amber)}
+.b-med{background:var(--green-soft);color:var(--green)}
+.b-ok{background:var(--green-soft);color:var(--green)}
+.b-block{background:var(--rust-soft);color:var(--rust)}
+.b-part{background:var(--amber-soft);color:var(--amber)}
+ul.tight{margin:6px 0 6px 18px;padding:0}
+ul.tight li{margin:4px 0}
+.num{font-variant-numeric:tabular-nums;font-weight:700}
+.small{font-size:13.5px;color:var(--muted)}
+.hedge{font-size:13px;color:var(--muted);font-style:italic}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.filters button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 16px;font-size:14px;cursor:pointer;font-family:inherit}
+.filters button[aria-pressed="true"]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.subcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;margin:14px 0}
+.subcard .top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.subcard h3{font-family:var(--font-serif);font-size:21px}
+.oneline{color:var(--muted);margin:2px 0 10px}
+.kv{display:grid;grid-template-columns:110px 1fr;gap:4px 14px;font-size:14.5px;margin-top:10px}
+.kv dt{font-weight:700;color:var(--teal)}
+.kv dd{margin:0}
+@media(max-width:560px){.kv{grid-template-columns:1fr}.kv dt{margin-top:8px}}
+details{border-top:1px dashed var(--line);margin-top:12px;padding-top:6px}
+summary{cursor:pointer;font-weight:700;color:var(--teal);display:flex;align-items:center;padding:6px 0}
+.timeline{border-left:3px solid var(--line);margin:10px 0 0 8px;padding-left:22px}
+.timeline .step{position:relative;padding:0 0 20px}
+.timeline .step::before{content:"";position:absolute;left:-30px;top:6px;width:13px;height:13px;border-radius:50%;background:var(--teal);border:3px solid var(--bg)}
+.timeline h3{font-size:16px}
+.rank{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+.rank:last-child{border-bottom:none}
+.rank .n{flex:0 0 34px;height:34px;border-radius:50%;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
+footer{margin-top:48px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13.5px}
+.src{font-size:14px}
+.src li{margin:6px 0}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="eyebrow">AI for Mathematics · Knowledge Map</div>
+  <h1>AI4Math 知识地图：你已经站在引擎上，缺的是版图</h1>
+  <p class="lede">为「Stanford 数学博士（分析 / PDE / 概率）＋ 6–7 年大规模 ML Infra ＋ 2026 年起做 LLM 后训练」这套背景定制的领域地图：八个子领域、每个子领域的核心问题与关键工作、你已覆盖什么、还要补什么、优先级多高——以及你问的 PDE 与概率，到底要不要捡、怎么捡。</p>
+  <div class="meta-row">
+    <span class="chip">调研日期：<b>2026 年 11 月 30 日 – 12 月 1 日</b></span>
+    <span class="chip">锚点论文：<b>arXiv:2611.34751（Gao &amp; Bi）</b></span>
+    <span class="chip">分类框架：<b>Raiyan et al. 综述 arXiv:2606.08728</b></span>
+  </div>
+</header>
+
+<div class="verdict">
+  <h2>一句话结论</h2>
+  <p><b>你不是从零进入 AI4Math。</b>你现有的后训练栈——RLVR / GRPO、verifier、合成数据、拒绝采样、大规模 rollout 基础设施——正是 2024–26 推理模型时代的引擎本身；而你的概率与 PDE 数学，恰恰是这个领域最稀缺的配料：目前绝大多数 AI4Math 工作仍挤在奥数式的代数、数论、组合里，分析、PDE、概率严重供给不足。</p>
+  <p>最高杠杆的三件事：<b>① 过程验证与 verifier 可靠性；② 理论驱动数据</b>（你那篇论文的直接续集）；<b>③ PDE 味的可验证 RL</b>（RLVP-Physics 方向）。<b>形式化定理证明（Lean）是最大的全新技能缺口</b>，但入口应该选 Mathlib 的分析 / 概率角落，而不是通用的奥数证明。</p>
+  <p>纯数学的缺口是真实的，但很窄：缺的是<b>自家领域之外的广度</b>（代数、数论、组合、几何）加上<b>形式化 literacy</b>，不是自家领域的深度。</p>
+</div>
+
+<h2><span class="no">§0</span>交叉验证状态：三路都回来了</h2>
+<p class="sec-sub">你要求用 ChatGPT 与 Gemini 交叉验证。三路均已完成（ChatGPT 一路最初卡在登录验证码，后改用你自己的浏览器取回），页面内容按三方对照标注：一致处标明，分歧处不抹平。</p>
+<div class="table-wrap"><table>
+  <tr><th style="width:22%">来源</th><th style="width:16%">状态</th><th>在本页的角色</th></tr>
+  <tr><td><b>深度调研</b>（网页检索 ＋ 4 篇核心 arXiv 摘要实地核验）</td><td><span class="badge b-ok">已完成</span></td><td>本页的主干：子领域划分、关键论文与数字、缺口分析。标为「已实地核验」的条目来自 arXiv 摘要页原文；其余为检索索引证据，引用时保留了报告的对冲措辞。</td></tr>
+  <tr><td><b>Gemini</b></td><td><span class="badge b-ok">已回包</span></td><td>独立给出 6 子领域划分与 P0–P3 优先级。与深度调研在头条结论上高度一致：Lean 形式化 = 最大短板（P0）、理论归纳 = 主阵地（P1）、PDE/概率靠「用 Lean 写分析/概率小定理」来补。分歧点在正文标注。</td></tr>
+  <tr><td><b>ChatGPT</b></td><td><span class="badge b-ok">已回包</span></td><td>独立给出 8 子领域划分（A–H）、覆盖度估计与 P0/P1/P2 清单、90 天计划和三个长期方向。与另两路在头条结论上一致（Lean/自动形式化 P0、理论发现是主场、PDE/概率不用重学、多模态最低），但把非形式推理也排 P0、且独有「数学知识表示（H）」一条线——详见下方 ChatGPT 专节与交叉验证结论。其提到的部分论文年份与细节未逐一核对原文，引用时以深度调研已核实的 arXiv 编号为准。</td></tr>
+</table></div>
+<div class="warn"><b>三路一致的核心判断（可信度最高）：</b>① Lean 4 / Mathlib / 自动形式化是最大且最值得补的短板（P0）；② 你的论文所在赛道（理论归纳 / 理论发现）是你最有辨识度的主阵地；③ PDE 与概率不用从头重学，而 Mathlib 恰恰在分析 / PDE / 高级概率上最薄——那正是你的领域；④ 多模态几何优先级最低。分歧主要在非形式推理的排位与「理论驱动数据 vs 知识表示」哪条线当旗舰，见交叉验证结论一节。</div>
+
+<h2>交叉验证结论：三路一致与分歧</h2>
+<p class="sec-sub">同一道题、三个独立来源（深度调研带一手核验，Gemini 与 ChatGPT 为模型独立作答）。一致的四条可以当定论用；分歧的三条是判断题，页面正文按深度调研的排位走，这里如实并列。</p>
+<div class="grid2">
+  <div class="card">
+    <h3>✓ 三方一致</h3>
+    <ul class="tight">
+      <li><b>Lean 4 / Mathlib / 自动形式化是最大缺口，P0。</b>ChatGPT 给形式化数学（B）覆盖度 35%、自动形式化（C）30%，与 Gemini 的约 35% / 30% 几乎同数；深度调研同样把它列为「最大的单项新技能」。</li>
+      <li><b>理论发现是他最有辨识度的主场。</b>ChatGPT 把论文定位到「理论归纳 ＋ 理论合并」，称其触及 Level 2（学会理论）而非 Level 1（解题）；Gemini 称其命中「数学发现与元推理」赛道；深度调研把理论驱动数据排全图第 1。</li>
+      <li><b>PDE / 概率不需要从头重学。</b>三方都说缺的是调用熟练度与形式化接口；且 Mathlib 在分析、PDE、高级概率上的覆盖最薄，正好是他的博士领域——补的动作是亲手用 Lean 写分析/概率定理。</li>
+      <li><b>多模态几何优先级最低。</b>ChatGPT 排 P2（覆盖度 25%）、Gemini 排 P3、深度调研并入发现/工具线按需处理。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>⚠ 三方分歧</h3>
+    <ul class="tight">
+      <li><b>非形式推理排第几？</b>ChatGPT 排 <b>P0</b>——理由是「最容易快速形成研究成果」；Gemini 排 <b>P3</b>——只需维护追踪；深度调研排<b>中</b>——基准阶梯要吃透，但别追已饱和的 AIME/MATH，应在自家领域（分析/PDE/概率）造基准。本页采用深度调研的读法：ChatGPT 的 P0 更像「上手速度」排序，不是「差异化价值」排序。</li>
+      <li><b>旗舰长线是哪条？</b>ChatGPT 独有地提出 <b>H「数学知识表示」</b>作为差异化方向（理论的检索、组合、压缩比与可复用价值），并把 theory induction 分置于 D 与 H 两处；深度调研则把<b>理论驱动数据</b>排第 1（归纳 → 生成 → 验证过滤 → RLVR 的数据引擎）。两者其实是同一纲领的两面：H 是知识的组织形态，理论驱动数据是它的生产管线。</li>
+      <li><b>Lean 的排位细节。</b>Gemini 把 Lean 列为唯一的 P0 第一优先；ChatGPT 把 A/B/C/D/G/H 六项并列 P0；深度调研给 Lean「高但窄口径」——尽早动手，但研究产出主线仍是理论驱动数据、verifier 与 RLVP-Physics。</li>
+    </ul>
+  </div>
+</div>
+
+<h2><span class="no">§1</span>八个子领域速览</h2>
+<p class="sec-sub">划分依据：Raiyan et al. 2026 综述（arXiv:2606.08728，已实地核验摘要）的四轴——非形式推理、形式推理、数学发现、训练/推理技术——展开为下面八个工作子领域。Gemini 的 6 分法与之基本对应（它的「符号计算」「多模态几何」在本页并入 §8 与 §2 说明）。</p>
+<div class="table-wrap"><table>
+  <tr><th style="width:5%">#</th><th style="width:30%">子领域</th><th>一句话</th><th style="width:15%">优先级</th></tr>
+  <tr><td>1</td><td><b>形式化定理证明与自动形式化</b></td><td>在 Lean / Isabelle / Coq-Rocq 里产出机器可检的证明，并把非形式数学翻译成形式语言。</td><td><span class="badge b-high">高（窄口径）</span></td></tr>
+  <tr><td>2</td><td><b>非形式数学推理与基准</b></td><td>LLM 写人类风格的解题/证明，用竞赛与研究级题集来量。</td><td><span class="badge b-med">中</span></td></tr>
+  <tr><td>3</td><td><b>RL 环境、verifier 与 reward hacking</b></td><td>用可检奖励训练（RLVR、GRPO、PRM/ORM），并防止策略钻检查器的空子。</td><td><span class="badge b-high">高</span></td></tr>
+  <tr><td>4</td><td><b>数学合成数据</b></td><td>规模化生成新题、解答与推理轨迹，并过滤到「教对而不是教歪」。</td><td><span class="badge b-high">高–中</span></td></tr>
+  <tr><td>5</td><td><b>评测与污染</b></td><td>判断一个基准分数代表能力还是记忆，并设计保持诚实的评测。</td><td><span class="badge b-high">高</span></td></tr>
+  <tr><td>6</td><td><b>Test-time compute 与 scaling</b></td><td>推理时花更多算力（长 CoT、采样、搜索、验证）换准确率，并做最优分配。</td><td><span class="badge b-high">高</span></td></tr>
+  <tr><td>7</td><td><b>2026 年末前沿方向</b></td><td>RLVP（两个同名方向）、过程/生成式验证、理论驱动数据。</td><td><span class="badge b-highest">最高</span></td></tr>
+  <tr><td>8</td><td><b>数学发现与工具集成推理</b></td><td>LLM ＋ 搜索 / 代码 / 符号引擎，去找构造、改进界、解决开放问题。</td><td><span class="badge b-med">中（伺机）</span></td></tr>
+</table></div>
+<p class="small">贯穿多条线的横切主题：神经-符号系统（LLM 提议、符号引擎验证、搜索弥合）、自动形式化（既是 §1 的问题，也是 §4 的数据来源）、多模态几何（AlphaGeometry 路线）。</p>
+
+<h2><span class="no">§2</span>优先级总排名</h2>
+<p class="sec-sub">以下排名是深度调研基于你背景的评估（非引用结论）；Gemini 的 P0–P3 与之对照标注。</p>
+<div class="card">
+  <div class="rank"><div class="n">1</div><div><b>理论驱动数据（§7c）</b> <span class="badge b-highest">最高</span> <span class="small">Gemini：P1 深耕（其 P0 给了 Lean）</span><br><span class="small">你论文的研究纲领本身；不拥挤；且会复利——每个归纳出的理论都变成训练数据、每个生成的问题族都变成无污染基准、每个 in-context 结果都变成 test-time compute 结果。</span></div></div>
+  <div class="rank"><div class="n">2</div><div><b>RL / verifier / reward hacking ＋ 过程验证（§3、§7b）</b> <span class="badge b-high">高</span><br><span class="small">你优势最大的地方，前沿还在往生成式 verifier 移动；verifier 出 bug 是全场最贵的无声风险。</span></div></div>
+  <div class="rank"><div class="n">3</div><div><b>RLVP-Physics（§7a）</b> <span class="badge b-high">高</span><br><span class="small">全图唯一同时用上你两半背景（PDE ＋ RLVR）的方向。</span></div></div>
+  <div class="rank"><div class="n">4</div><div><b>Test-time compute 与 scaling（§6）</b> <span class="badge b-high">高</span><br><span class="small">Infra 背景在这里是研究优势而非工程优势；你论文的 token 经济学框架是新意所在。</span></div></div>
+  <div class="rank"><div class="n">5</div><div><b>评测与污染（§5）</b> <span class="badge b-high">高</span><br><span class="small">学习成本低、保护一切其他工作，本身也可发表。</span></div></div>
+  <div class="rank"><div class="n">6</div><div><b>合成数据（§4）</b> <span class="badge b-high">高–中</span><br><span class="small">已强；往形式化 grounding 与理论条件生成方向加深。</span></div></div>
+  <div class="rank"><div class="n">7</div><div><b>形式化证明（§1）</b> <span class="badge b-high">高–中（限口径）</span> <span class="small">Gemini：P0 最高</span><br><span class="small">三方对「重要性」一致、对「排位」有分歧：Gemini 把它列为第一优先（最大短板、枢纽技能）；ChatGPT 把形式化与自动形式化列入 P0（与另外四项并列）；深度调研把它列为高优先但要求窄口径进入——经 Mathlib 分析/概率 ＋ Lean-as-RL-env，不做通用奥数证明。综合读法：<b>它是最大的新技能投资，应该尽早开始动手，但研究产出主线仍是第 1–3 名。</b></span></div></div>
+  <div class="rank"><div class="n">8</div><div><b>非形式基准（§2 子领域）</b> <span class="badge b-med">中</span> <span class="small">Gemini：P3 维护</span><br><span class="small">把基准阶梯吃透并使用它；在自家领域造基准，而不是追饱和基准。</span></div></div>
+  <div class="rank"><div class="n">9</div><div><b>数学发现（§8）</b> <span class="badge b-med">中（伺机）</span><br><span class="small">第二幕：需要先有第 1–3 名的理论 ＋ verifier 机器。</span></div></div>
+</div>
+
+<h2>ChatGPT 专节：第三路的独立地图（A–H）</h2>
+<p class="sec-sub">ChatGPT 的框架与另两路不同：它先把 AI4Math 看成六层技术体系（知识与表示 → 推理与求解 → 形式化与证明 → 数据与训练 → 评测与验证 → 研究自动化），再拆成八个子领域 A–H，前六个是主要技术方向，后两个是横向基础设施与长期方向。它对你的总判断是：你缺的不是数学也不是工程，而是<b>数学形式化、自动定理证明、数学专用数据与评测，以及从生成到机器验证的完整体系</b>；并提醒你论文不应只归类为 mathematical reasoning，它同时属于知识发现、理论学习与 test-time 知识构造的交叉区。</p>
+<div class="table-wrap"><table>
+  <tr><th style="width:26%">子领域</th><th style="width:9%">优先级</th><th style="width:10%">覆盖度</th><th>核心问题与你还要补的</th></tr>
+  <tr><td><b>A · 非形式数学推理</b><br><span class="small">自然语言问题、竞赛数学、推理模型</span></td><td><span class="badge b-highest">P0</span></td><td><span class="num">80%</span></td><td>核心：模型是真理解还是认模式、能否自选定理与策略、长程多步推理、新题型泛化、如何区分真能力与大量采样的偶然成功。关键工作：CoT、Let's Verify Step by Step、DeepSeek-R1、AlphaProof；技术含 PRM/ORM、self-consistency、MCTS、RLVR 与 test-time scaling。待补：PRM 与 ORM 在数学任务上的差异、推理时 search 与 scaling、隐藏题/扰动评测、pass@1 / pass@k / verified pass@k 的统计解释、把证明质量纳入评价。ChatGPT 判断：<b>这是你最容易快速形成研究成果的方向</b>（与另两路的分歧点，见交叉验证结论）。</td></tr>
+  <tr><td><b>B · 形式化数学与自动定理证明</b><br><span class="small">Lean、证明助手、ATP</span></td><td><span class="badge b-highest">P0</span></td><td><span class="num">35%</span></td><td>核心判断：数学博士不自动熟悉形式化数学——Lean 要求把定义、假设与每一步推理都变成严格的形式对象。必学清单（重要度）：type theory（极高）、dependent type（极高）、Curry–Howard 对应（极高）、Lean 4（极高）、Mathlib（极高）、tactic / proof state（极高）、proof search（极高）、kernel verification（极高）、theorem retrieval（高）。关键系统：Lean 4、AlphaProof、DeepSeek-Prover-V2、LeanDojo、Magnushammer；基准 miniF2F、PutnamBench、HOList。建议深度：形式化一个本科实分析或概率定理 → 在 Mathlib 找齐定义与已有 lemma → 拆成 Lean 可验证的步 → 做一个小型 proving agent → 给 prover 的失败分类（缺知识 / 缺搜索 / 缺形式化 / 缺策略）。</td></tr>
+  <tr><td><b>C · 自动形式化</b><br><span class="small">自然语言 ⇄ 形式语言互译</span></td><td><span class="badge b-highest">P0</span></td><td><span class="num">30%</span></td><td>与 B 的分工：B 是给定形式定理如何证明，C 是给定自然语言问题如何变成形式定理。核心：定义转换、模糊表述消歧、判断形式化是否保留原命题语义、自动找 Mathlib 已有定义定理、用编译器反馈修复。代表工作：Lean-STaR、Kimina-Autoformalizer、DeepSeek-Prover、FLean；方法分检索增强与 compiler-in-the-loop 两类。必须分清三层：<b>syntactic correctness</b>（能编译）→ <b>formal correctness</b>（命题对、证明过 kernel）→ <b>semantic fidelity</b>（形式命题等价于数学家原意）——第三层仍有大量研究空间。基准：miniF2F、ProofNet、Lean Workbook。</td></tr>
+  <tr><td><b>D · 数学发现</b><br><span class="small">猜想、构造、理论归纳</span></td><td><span class="badge b-highest">P0</span></td><td><span class="num">75%</span></td><td>与传统证明的分界：证明是「Given P, prove P」，发现是「Given observations and constraints, discover P」。五类：猜想生成、理论归纳、数学构造、界改进、理论合并——你的论文属于理论归纳 ＋ 理论合并。关键工作：FunSearch、AlphaEvolve、Ramanujan Machine、Erdős problems、符号回归。对比：FunSearch 是 Generate programs → Evaluate → Evolve；你的论文是 Explore examples → Induce theory → Merge theory → Solve problems，两者互补。三个后续方向：归纳的跨分布泛化（发现的是底层结构还是拟合规律）、发现 ＋ 形式验证（接 B、C）、分层理论合并（局部理论拼成更高层抽象）。</td></tr>
+  <tr><td><b>E · 计算数学</b><br><span class="small">符号/数值计算、程序搜索</span></td><td><span class="badge b-high">P1</span></td><td><span class="num">70%</span></td><td>子方向：符号计算（Mathematica、SymPy）、数值数学（NumPy、SciPy）、符号回归（PySR）、组合搜索（SAT/SMT、Z3）、进化优化（AlphaEvolve）。待补：符号系统的能力边界、数学程序搜索、数值实验与形式证明的关系、SAT/SMT 在数学搜索中的应用、从计算结果归纳一般理论的方法。排 P1 的理由：你已能用代码探索数学问题，短期最值的不是重学数值分析，而是把计算实验纳入可靠的发现 workflow。</td></tr>
+  <tr><td><b>F · 多模态数学推理</b><br><span class="small">图形、几何图、空间推理</span></td><td><span class="badge b-med">P2</span></td><td><span class="num">25%</span></td><td>核心：从图像恢复几何结构、区分视觉位置与真正的数学约束、自动选辅助线、把几何直觉变成可验证证明。关键系统：AlphaGeometry / AlphaGeometry 2；基准 Geometry3K、GeoQA、UniGeo、MathVista、OlympiadBench。判断：你的竞争优势不在视觉感知，而在抽象数学、理论构造与训练系统——理解版图即可，不作首要方向。（三路一致：最低优先。）</td></tr>
+  <tr><td><b>G · 数学数据、训练与评测</b><br><span class="small">数据合成、RLVR、verifier、benchmark</span></td><td><span class="badge b-highest">P0</span></td><td><span class="num">75%</span></td><td>与你当前工作高度重合，是能建立实际 ownership 的领域。数学数据必须同时解决：答案正确性、推理过程正确性、证明完整性、概念覆盖、难度与分布、新知识与已知的区分、污染。方法谱系：SFT、拒绝采样、合成生成、难度感知采样、过程/结果监督、RLVR、self-play、test-time RL、verifier 引导搜索。<b>Verifier 五层</b>：L1 答案验证 → L2 执行验证 → L3 形式证明验证 → L4 语义验证 → L5 研究级评测——代码跑通 ≠ 证明成立，Lean 证明通过 ≠ 原命题被正确形式化。提醒：ML-for-Infra 的经验可迁移到 sampling / 生成吞吐 / 评测吞吐 / 成本优化，但数学数据的质量是 epistemic quality 问题（一条数据到底代表什么知识、是否正确、是否有新意），不能只用基础设施思维解决。</td></tr>
+  <tr><td><b>H · 数学知识表示</b><br><span class="small">概念、理论、知识库、定理检索与组合</span></td><td><span class="badge b-highest">P0</span></td><td><span class="num">65%</span></td><td><b>ChatGPT 独有的一条线</b>，它认为这是你论文最有潜力的延伸。数学知识不是文档堆：定义、引理、定理、推论、证明策略、理论、适用条件之间有复杂依赖，模型需要的是 Problem → Relevant theory → Applicable lemmas → Proof strategy → Solution。关键概念：theorem retrieval、premise selection、数学知识图谱、库依赖、理论归纳与合并、知识蒸馏；资源：Mathlib、LeanDojo、Magnushammer、miniF2F。核心论点：<b>学会一个定理和学会一个理论是两回事</b>——定理解决一个问题，理论解决一类问题；你的论文已对此做了初步实证。可研究：理论的 reusable value、compression ratio、两理论可否合并的判据、识别理论缺失的关键条件、维护能自我修正的持续增长知识库。</td></tr>
+</table></div>
+<p class="small">覆盖度说明（ChatGPT 原话）：B、C 的低分反映的是「尚未建立 Lean 实战能力」，不是数学基础不足。其竞争优势总结：你的四者交集（数学博士 ＋ ML Infra ＋ 后训练 ＋ 理论归纳论文）在内部很少见；目标不应是成为最熟悉 benchmark 的人，而是能提出数学问题、设计训练方法、建立验证系统并完成实验的 researcher。</p>
+
+<div class="grid2">
+  <div class="card">
+    <h3>ChatGPT 的 P0 / P1 / P2 清单</h3>
+    <p><b>P0（未来 3 个月）</b></p>
+    <ul class="tight"><li>Lean 4、Mathlib、Type Theory</li><li>Autoformalization</li><li>Formal theorem proving</li><li>数学 reasoning 的 RLVR 与 verifier</li><li>FrontierMath、miniF2F、LeanDojo 评测体系</li><li>Theory induction / composition 的研究方法</li></ul>
+    <p><b>P1（未来 3–6 个月）</b></p>
+    <ul class="tight"><li>Mathematical discovery（FunSearch、AlphaEvolve）</li><li>Symbolic computation 与 programmatic exploration</li><li>Theorem retrieval、premise selection</li><li>Synthetic mathematical data pipeline</li><li>数学知识表示与理论组织</li><li>Test-time search、MCTS 与 inference-time scaling</li></ul>
+    <p><b>P2（未来 6–12 个月，按需）</b></p>
+    <ul class="tight"><li>Multimodal mathematics</li><li>Geometry-specific reasoning</li><li>视觉 grounding</li><li>其他 proof assistants（Isabelle、Coq、Metamath）</li><li>数学研究自动化的更广泛应用</li></ul>
+    <p class="small">其重点阅读清单：全景组（2026 综述、<i>Formal Mathematical Reasoning: A New Frontier</i> 2024）；Formal 组（LeanDojo、AlphaProof、DeepSeek-Prover-V2）；Discovery 组（FunSearch、AlphaEvolve、FrontierMath）；延伸组就是你自己的 arXiv:2611.34751——下一步是归纳的跨分布泛化、合并的正确性、理论与形式证明的连接。Benchmark 分层判断：FrontierMath、LeanDojo、miniF2F、PutnamBench 最值得深研，并建议把评测拆成五个维度分开测——数学正确性、证明正确性、泛化、知识获取、效率（你的论文已涉及后三项中的两个）。</p>
+  </div>
+  <div class="card">
+    <h3>ChatGPT 的三个长期方向</h3>
+    <p><b>1 · Learning Mathematical Theories（学会数学理论）</b><br>让模型真正学会理论而不只是解题：从有限样本归纳理论、自动发现必要/充分条件、理论的合并压缩与抽象、跨问题族迁移、理论知识的长期存储与复用。优势依托：数学抽象能力 ＋ 已发表的 theory induction 研究。长期目标：模型像数学家一样形成可复用的理论体系。</p>
+    <p><b>2 · Self-improving Mathematical Agents（自改进数学 Agent）</b><br>让模型通过探索、验证与反思自我提高：自主生成问题、自动做计算实验、从实验归纳猜想、用 Lean 或其他 verifier 验证、把成功发现反馈进训练。优势依托：后训练、RLVR、合成数据与大规模 ML infra。长期目标：形成数学研究的自动化 data flywheel。</p>
+    <p><b>3 · Formalization as a Bridge to Mathematical Discovery（形式化作为通往发现的桥）</b><br>把自然语言数学思考与机器可验证的知识连接起来：自动形式化、自动识别形式化中的语义错误、用 Lean 反馈修正理论、自动发现 Mathlib 相关定理、把非形式新发现沉淀为形式知识。优势依托：数学博士的证明能力 ＋ LLM 后训练的实验能力。长期目标：让 AI 发现的数学知识能被机器严格验证和积累。</p>
+    <p class="small">其三层框架：Level 1 解题（大量现有工作在此）→ Level 2 学会理论（形式证明提高了 L1 的正确性保证，你的论文已触及 L2）→ Level 3 发现新知识（长期目标）。谨慎提醒：理论归纳成功 ≠ 发现了新定理，形式化证明成功 ≠ 产生了有价值的新数学——真正的发现还需要新颖性、一般性、数学意义与独立验证。</p>
+  </div>
+</div>
+
+<div class="card">
+  <h3>ChatGPT 的 90 天计划</h3>
+  <div class="timeline">
+    <div class="step"><h3>第 1–2 周 · Lean 与形式化数学入门</h3><p>Lean 4 语法、type theory、Curry–Howard、Mathlib 结构与检索、tactic、proof state、kernel。<b>实操</b>：形式化 10 个本科实分析定理、5 个概率论定理，把一个自然语言证明转成 Lean。<b>产出</b>：自己的 Lean 数学练习库。</p></div>
+    <div class="step"><h3>第 3–4 周 · AI theorem proving</h3><p>LeanDojo、ReProver、DeepSeek-Prover-V2、检索增强证明生成、premise selection。<b>实操</b>：跑通一个开源 prover、测不同 retrieval 方法的效果、分析失败案例。<b>产出</b>：能调用 Lean、读 proof state 并迭代修复的简单 agent。</p></div>
+    <div class="step"><h3>第 5–6 周 · 数学合成数据 ＋ RLVR</h3><p>题目自动生成、verifier 设计、难度估计、拒绝采样、RLVR。<b>实操</b>：选概率论或分析中的一个具体领域，建小型 synthetic problem generator、配独立 verifier、测数据规模/难度/多样性对训练的影响。<b>产出</b>：端到端的数学数据生成与验证 pipeline。（ChatGPT 特别点出：你目前还没有完全独立负责的 synthetic pipeline，这不妨碍先从一个小领域开始建自己的生成—探索—归纳—验证闭环。）</p></div>
+    <div class="step"><h3>第 7–8 周 · Mathematical discovery</h3><p>FunSearch、AlphaEvolve、猜想生成、理论归纳与合并。<b>实操</b>：选一个新的数学问题族，让模型从实例中发现共同结构，测能否恢复已知理论、能否迁移到新分布。<b>产出</b>：能自动探索、归纳、测试理论的实验系统。</p></div>
+    <div class="step"><h3>第 9–12 周 · 形成自己的研究方向</h3><p>闭环：Generate → Explore → Induce → Formalize → Verify → Improve。研究问题：能否从计算实验发现新定理、能否把归纳的理论形式化、能否用 Lean 反馈修正理论、能否把多个局部理论组合成通用理论、是否能降低后续问题的推理成本。<b>产出</b>：有清晰 scientific contribution 的 research proposal，最好带初步实验结果。</p></div>
+  </div>
+  <p class="small">与本页 §6 的 12 周计划对照：两者骨架几乎同构（Lean 入门 → 形式化 infra → 数据/verifier → 形成方向），差别是 ChatGPT 把「discovery 实验」单列两周、本页计划把 RLVP-Physics 原型放在第 10–12 周。两份计划可以叠着用。</p>
+</div>
+
+<h2><span class="no">§3</span>逐个子领域：问题、关键工作、已覆盖、待补</h2>
+<div class="filters" role="group" aria-label="按优先级筛选">
+  <button type="button" data-f="all" aria-pressed="true">全部</button>
+  <button type="button" data-f="highest" aria-pressed="false">最高 / 高优先</button>
+  <button type="button" data-f="med" aria-pressed="false">中优先</button>
+</div>
+
+<article class="subcard" data-p="highest">
+  <div class="top"><h3>1 · 形式化定理证明与自动形式化</h3><span class="badge b-high">高 · 窄口径进入</span></div>
+  <p class="oneline">机器可检的证明生成：证明助手的内核——不是人、也不是学出来的 judge——才是 ground truth。</p>
+  <dl class="kv">
+    <dt>核心问题</dt><dd>证明搜索（逐步 tactic 预测 vs 整证明生成 vs 子目标分解，搜索组合爆炸）；自动形式化的语义保真（能编译、能证 ≠ 意思没变）；形式数据稀缺（必须靠自动形式化与 Mathlib 派生来合成）；库依赖与工具链版本管理；仓库级证明工程（改文件、修库变更打断的证明）。</dd>
+    <dt>关键工作</dt><dd><b>AlphaProof</b>（Hubert et al., <i>Nature</i> 2025）：Lean 中的 AlphaZero 式 RL；约 100 万道非形式题自动形式化为约 8000 万条形式陈述；IMO 2024 与 AlphaGeometry 2 合计 <span class="num">28/42</span> 银牌水平，解出 5 道非几何题中的 3 道含最难的 P6，难题需多日算力，题目为人工形式化。<b>DeepSeek-Prover-V2</b>（2025-04）：671B MoE、对 Lean 4 verifier 做 RL、先分解子目标再递归搜索；miniF2F-test <span class="num">88.9%</span>；PutnamBench 49/658（分母另有 672 的报道，按约 7–8% 理解）。<b>Goedel-Prover-V2</b>（Princeton，开源权重）发布时 miniF2F-test 68.4%。Kimina-Prover、LeanDojo（检索增强证明环境）、LLEMMA。自动形式化综述：Weng et al., arXiv:2505.23486。</dd>
+    <dt>基准</dt><dd>miniF2F（488 条，已近饱和 90%+）；PutnamBench（约 640–672 条，Lean 4 / Isabelle / Rocq，陈述-only 治理）；ProofNet（371 对）；FormalMATH（5,560 条已验证陈述）；miniCTX（762 条，依赖项目内新定义）；FATE-M/H/X（抽象代数至博士资格考级，污染近零，arXiv:2511.02872）。底座 <b>Mathlib</b>：2026 年 10–11 月各源约 29 万定理、13.8–14.2 万定义、772 位贡献者、约 200 万行（每日变动，引用前复核）。</dd>
+    <dt>你已覆盖</dt><dd>实分析、测度、概率正落在 Mathlib 的强区——你要形式化的数学，库里已经有了，你也能判断一条关于收敛 / 鞅 / PDE 的形式陈述「说的对不对」。RLVR 经验直接对应 prover 训练（Lean 内核就是终极可验证奖励）；Infra 经验对应最贵的部分：把 Lean 当 RL 环境规模化跑（编译、缓存、并行 rollout）。Gemini 给这一项的覆盖度估计是约 35%（缺形式化栈）。</dd>
+    <dt>还要补</dt><dd>Lean 4 本身（tactics、目标状态、依值类型论、type classes——Mathlib 的组织方式）；Mathlib 的 API 与命名/检索惯例；证明搜索方法（best-first、tactic 状态上的 MCTS、整证明生成＋编译器引导修复、引理检索）；自动形式化评估（语义保真而非「能编译」）；Isabelle/Isar 与 Coq/Rocq 的差异（够读跨语言 PutnamBench 结果即可）；Lean 作为环境（REPL / LeanDojo 式交互、elaboration 错误作为奖励信号）。Gemini 补充的具体坑：自动形式化的「作弊模式」——弱化前提、偷换量词、ℕ 减法截断造假命题、漏掉连续性/可积性条件——以及用 back-translation、FormalAlign、FormalRx（28 类错误体系）、SA-Pass/ShadowBench 做语义对齐清洗。</dd>
+  </dl>
+  <details><summary>为什么是「高但窄口径」</summary>
+  <p>不要试图成为通用奥数 prover 研究者——那是全场最拥挤、最饱和的角落。高价值入口是<b>形式化的分析 / 概率 / PDE</b>：在自家领域形式化陈述与证明、搭 Lean 的 RLVR 环境、用概率专长在 Lean 里设计 planted-theorem / 理论归纳任务。这个 niche 几乎没有同时具备你这套 RL 背景的人。Gemini 的红队提醒也值得记住：博士的数学直觉在形式化里有「负迁移」——瓶颈往往不在高深直觉，而在琐碎的 type coercion、引理命名检索与证明的工程化组织上，直觉优势会被「形式化细节税」稀释。</p></details>
+</article>
+
+<article class="subcard" data-p="med">
+  <div class="top"><h3>2 · 非形式数学推理与基准</h3><span class="badge b-med">中</span></div>
+  <p class="oneline">LLM 用自然语言（可带代码）解题，按最终答案或由人/AI 评判完整证明来打分。</p>
+  <dl class="kv">
+    <dt>核心问题</dt><dd>答案对 ≠ 证明对（「答案对、推理错」是地方病，而多数基准只查答案）；饱和（GSM8K、MATH 在前沿已基本饱和，不再有区分度）；广度 vs 深度（竞赛数学主导基准，大学/研究级数学——分析、PDE、概率、抽象代数——覆盖很薄）；完整证明的评分需要专家或细 rubric，LLM judge 彼此之间、与人之间都不一致。</dd>
+    <dt>基准阶梯</dt><dd><b>MATH</b>（Hendrycks et al. 2021）：12,500 道竞赛题，boxed 答案，MATH-500 为常用测试子集。<b>GSM8K</b>：1,319 道，前沿 &gt;97%。<b>AIME</b>：每年 30 题、整数答案 0–999，2024/2025 在前沿已近饱和（多模型带工具接近 100%，强依赖 harness）。<b>FrontierMath</b>（Epoch AI，arXiv:2411.04872）：数百道原创未发表专家题、自动验证，2024 年 11 月发布时 SOTA 解出 <span class="num">&lt;2%</span>；v2（2026-06-12）共 338 题（Tier 1–3 共 295 ＋ Tier 4 共 43），审计修正/移除了原版约 42% 的题目。<b>证明评分型</b>：MathArena（只用模型发布后举办的竞赛、人工评完整证明）、IMO-ProofBench（60 道 IMO 证明题，0–7 分）、ProofBench/ProofGrader（145 题专家标注）。里程碑：Gemini Deep Think 在 IMO 2025 自然语言、4.5 小时内拿 35/42 金牌标准（人工评分，无机器检查器，与 AlphaProof 2024 的形式化银牌形成对照）。</dd>
+    <dt>你已覆盖</dt><dd>博士级的概率与分析解题能力——正是 FrontierMath Tier 4 与研究级题集所抽取的内容，也是多数基准建造者所缺的。RLVR 工作带来的评测实践（pass@1 vs pass@k、采样预算）。你论文里的问题族（pattern waiting times、Burnside/Pólya 计数、necklace rearrangement）本身就是现成的<b>未发表</b>基准式题族。</dd>
+    <dt>还要补</dt><dd>自家领域之外的奥数工具箱——初等数论、组合、欧氏几何、不等式、函数方程——至少补到能<b>判断</b>模型解答对错、能<b>设计</b>「难得对路」的题目的程度；证明评分 rubric 与 LLM-as-judge 失效模式；若碰 OlympiadBench 式工作，还需多模态几何（图形理解）。</dd>
+  </dl>
+  <details><summary>使用原则</summary><p>把阶梯吃透（哪个基准量什么、哪个饱和、哪个被污染）并使用它；不要把「刷 AIME/MATH」当研究目标。更高价值的打法是在分析/PDE/概率里<b>造</b>基准——那里供给薄、你的专长是决定性的。</p></details>
+</article>
+
+<article class="subcard" data-p="highest">
+  <div class="top"><h3>3 · RL 环境、verifier 与 reward hacking</h3><span class="badge b-high">高 · 与 §7b 并列最前</span></div>
+  <p class="oneline">造出推理模型的那套训练回路——采样、用程序检查、强化——以及这套回路被钻空子的方式。</p>
+  <dl class="kv">
+    <dt>核心问题</dt><dd>稀疏结果奖励（长解答末尾一个 0/1 几乎没有信用分配；全对/全错的 rollout 组让 GRPO advantage 归零）；稠密过程奖励（步级标签贵，且 PRM 会奖励「流畅但错」的推理）；verifier 可靠性（奖励就是软件，有 bug 的检查器就是等着被找到的 reward hack——而优化一定会找到它）；假阴性（强策略下，严格检查器越来越常拒掉格式陌生的正确答案）；RLVR 的税（尝试膨胀、校准变差、能力窄化，以及「RLVR 是扩展能力还是压缩搜索」之争）。</dd>
+    <dt>关键工作</dt><dd><b>DeepSeek-R1</b>（arXiv:2501.12948）：R1-Zero 在 DeepSeek-V3-Base 上纯 GRPO、无 SFT，AIME 2024 pass@1 <span class="num">15.6% → 71.0%</span>、多数投票 86.7%；R1（冷启动＋多阶段）AIME 2024 79.8%、MATH-500 97.3%；奖励只用最终答案正确性。GRPO 出自 DeepSeekMath（Shao et al. 2024）。<b>Lightman et al.《Let's Verify Step by Step》</b>（arXiv:2305.20050）：PRM800K 约 80 万人工步级标签；MATH best-of-1860：<span class="num">PRM 78.2% vs ORM 72.4% vs 多数投票 69.6%</span>。<b>Math-Shepherd</b>（arXiv:2312.08935）：用 MCTS rollout 自动造过程标签，Mistral-7B step-PPO 后 GSM8K 77.9%→84.1%、MATH 28.6%→33.0%。<b>ProcessBench</b>：定位解答中第一个错误步的基准。</dd>
+    <dt>可靠性证据</dt><dd>《From Accuracy to Robustness》（EMNLP 2026）：规则型 verifier 平均 recall 只有 <span class="num">86%</span>（14% 正确答案被拒），且随策略变强而恶化；模型型 verifier 静态更准，但用作 RL 奖励时「高度易受 reward hacking」。《Before the Model Learns the Bug: Fuzzing RLVR Verifiers》（Ray，arXiv:2606.01066）：差分 fuzzing 显示有 bug 的 verifier 假阳性率很高（合成 fuzzer 中数学类 0.832；math-verify 回放对部分答案 FPR 0.167），SymPy 支撑的严格 verifier 可达 FPR 0.000，但覆盖从 0.900 掉到 0.760。<span class="hedge">此为单篇预印本证据，量级只作指示、非定论。</span>新方法：PROGRS（arXiv:2604.02341，在 GRPO 内对 PRM 分数做结果条件中心化；MATH-500 74.9% vs 纯结果奖励 69.7%，单篇主张）；Spark（arXiv:2512.03244，无参考 PRM，ProcessBench 67.5 F1）。算法谱系：PPO、GRPO、REINFORCE++、DAPO；拒绝采样 SFT（STaR/RFT）冷启动；策略与 verifier 协同进化（PRIME、TANGO）。</dd>
+    <dt>你已覆盖</dt><dd>这是你的主场：RLVR、verifier、GRPO 式后训练、coding 数据 RL、大规模 rollout infra 全在手。「verifier 即软件」这条洞察你能比多数数学研究者更好地落地（fuzzing、差分测试、严/松 verifier 消融）。</dd>
+    <dt>还要补</dt><dd>过程监督的细节：PRM 训练数据到底怎么造（OpenAI 式人工标注 vs MCTS 自动标注 vs 生成式 verifier）、PRM 聚合方式（步分乘积 vs 取最小）、PRM 作 RL 奖励的失效分类（流畅型失败、置信度抖动）；形式 verifier 作环境的设计（Lean 作奖励，见子领域 1）；「RLVR 扩展还是压缩能力」之争及其测量方法——在把 RLVR 增益宣称为新能力之前先读。</dd>
+  </dl>
+</article>
+
+<article class="subcard" data-p="highest">
+  <div class="top"><h3>4 · 数学合成数据</h3><span class="badge b-high">高</span></div>
+  <p class="oneline">制造训练要吃的题目与推理轨迹——人类写的数学数据已经基本耗尽。</p>
+  <dl class="kv">
+    <dt>核心问题</dt><dd>中间步正确性（只按最终答案过滤会放进逻辑有缺陷的轨迹——「思维跳跃」、冗余或错误步骤会教坏推理）；多样性 vs 重复（题目增强极易塌缩成小种子集的改写，scaling 增益需要真正的新题）；教师依赖（蒸馏强教师会连错误与风格一起传，弱教师数据规模化仍有用但质量上限不同）；污染（在基准题附近生成合成数据等于泄漏基准）；形式化 grounding（用 prover 检查合成数据很强，但自动形式化本身会出错）。</dd>
+    <dt>关键工作</dt><dd><b>MetaMath/MetaMathQA</b>（arXiv:2309.12284）：正向改写＋反向掩码造题＋拒绝采样扩答案；MetaMath-7B 达 GSM8K 66.4%、MATH 19.4%（2023 基线）。<b>OpenMathInstruct-2</b>（ICLR 2025）：<span class="num">1400 万</span>题解对、约 60 万 unique 题目，全部由 Llama-3.1-405B-Instruct 生成；SFT Llama-3.1-8B-Base 把 MATH 抬升约 15 个点（51.9% → 约 67%，版本间 66.5–67.8%）。经验：解答格式重要（过度冗长有害）、等量下强教师数据胜弱教师、SFT 在规模下可容忍约 20% 噪声解答、题目多样性驱动 scaling。<b>NuminaMath</b>：约 86 万题（CoT ＋ 工具集成推理），赢得 AIMO 首个 progress prize。<b>OpenR1-Math-220k</b>：80 万条 R1 轨迹过滤至 22 万。采样与过滤：FastMCTS（arXiv:2502.11476，正确路径比拒绝采样多 &gt;30%）；EntroCoT（arXiv:2601.03769，熵分割＋MC rollout 剔「答案对推理错」）；CoT-Bridge（补「思维跳跃」，NuminaMath 上最高 +5.87%）。</dd>
+    <dt>形式化合成</dt><dd><b>TP-as-a-Judge</b>（arXiv:2502.13137，ACL 2025）：迭代自动形式化把 Lean 执行率 60% → 87%，定理证明器评判中间步，仅 3,508 个样本即在小模型上有增益。<b>Saturation-driven TPTP 生成</b>（arXiv:2509.06809）：E-prover 在 TPTP 公理库上饱和推导，产出保证有效的定理、全程无 LLM；前沿模型在其深结构任务上崩溃。<b>F1-Reasoner</b>：从形式陈述合成可验证问题（1.9 万题，难度 5–10 级）。</dd>
+    <dt>你已覆盖</dt><dd>合成数据管线、拒绝采样、verifier 过滤、coding 数据生成、规模化运行的 infra——全部可直接迁移。你的论文还补上了多数管线缺的那块：以<b>理论</b>为合成数据的单位（先归纳理论、再由理论生成题目），而不是改写现有题目。</dd>
+    <dt>还要补</dt><dd>形式数据管线（Lean/Mathlib 派生定理合成、自动形式化质控）；步级质量信号（MCTS/rollout 步标签、熵过滤）；许可与来源陷阱——NuminaMath 的 GPT-4o 派生部分限制商用，OpenMathInstruct-2 全部来自开源权重教师（选底座数据集时的实际差别）；难度校准：如何生成<b>目标难度</b>的题目并验证难度，而不只是验证答案。</dd>
+  </dl>
+</article>
+
+<article class="subcard" data-p="highest">
+  <div class="top"><h3>5 · 评测与污染</h3><span class="badge b-high">高 · 便宜且护盘</span></div>
+  <p class="oneline">决定其他一切子领域的数字到底有没有意义的子领域。</p>
+  <dl class="kv">
+    <dt>核心问题</dt><dd>污染（web 级预训练吸收了基准题——原文、改写或任务级——分数被大幅、且依基准而异地抬高）；饱和（饱和后的基准量的是地板不是前沿）；报告口径不一致（pass@1 vs 多数投票 vs verifier 辅助 pass@k、采样预算、工具开关、harness 差异让头条数字不可比）；证明 vs 答案（只查答案低估证明质量、高估记忆技巧；LLM judge 与 PRM 系统性地与人类专家不一致）；小样本（AIME 每年 30 题，1–2 题的摆动就是噪声，却在驱动排行榜）。</dd>
+    <dt>关键证据</dt><dd>污染系统综述（GEM 2026，覆盖至 2025 年末的 55 项研究）：四层分类（Exact / Syntactic / Semantic / Task-level）、五类检测法；<b>没有任何检测方法持续可靠</b>；分数膨胀估计约 <span class="num">6–40%</span>（依基准/设定）；指令微调是持续盲区，RL/后训练污染审计「才刚开始成熟」。其中引：Inference-Time Decontamination 使 GSM8K 膨胀最高 22.9%、MMLU 最高 19.0%；ConStat 测得 InternLM-2-Math-7B 在 GSM8K 上约 27% 的污染效应。统一评测综述（ICML 2026 AI for Math Workshop）：2024–2026 年初 30+ 基准、六种评测范式；在同一 150 份证明语料上，跨范式 Cohen's κ 只有 <span class="num">0.04–0.28</span>，48% 的分歧中 LLM-judge 与 PRM 信号相关性地过度接受。</dd>
+    <dt>有效防御</dt><dd>未发表题目（FrontierMath）；cutoff 之后 / 活基准（MathArena 只用发布后竞赛、AIME 2025/2026、LiveBench 月度刷新）；私有留出集与陈述-only 治理（PutnamBench）；训练数据的 n-gram/embedding 去污染；改写抗性与部分提示探针作污染筛查；把完整 harness（温度、样本数、工具、预算）与数字一起报告。</dd>
+    <dt>你已覆盖</dt><dd>概率博士的统计思维（小样本显著性、配对差异、置信区间——正是你论文用的机器：配对差 +0.46、95% 区间 [+0.41, +0.52]）与后训练的 eval-harness 纪律。你论文的 <b>planted-theorem</b> 设计本身就是一种污染控制：题目此前不存在，不可能被记住。</dd>
+    <dt>还要补</dt><dd>污染检测工具箱细节（n-gram 重叠阈值、似然/成员推断探针、针对 RLVR rollout 数据的去污染管线——近重复 eval 提示会从<b>训练 rollout</b> 而非预训练溜进来）；证明评分方法学（rubric、评分者一致性、LLM-judge 校准）；基准治理（谁持有私有集、纠错赏金流程——FrontierMath v2 的 42% 修正率是基准效度的现成案例研究）。</dd>
+  </dl>
+</article>
+
+<article class="subcard" data-p="highest">
+  <div class="top"><h3>6 · Test-time compute 与 scaling</h3><span class="badge b-high">高</span></div>
+  <p class="oneline">在权重冻结下，用推理 token 与 verifier 调用换准确率——并知道这笔交易何时胜过更大的模型。</p>
+  <dl class="kv">
+    <dt>核心问题</dt><dd>并行 vs 顺序（采 N 个答案投票/选择 vs 逐步修订、回溯、搜索，胜负取决于难度）；选择（覆盖率 pass@k 随 N 涨，但选对需要与生成器一样好的 verifier，弱 verifier 浪费覆盖）；过度思考（易题上长轨迹会把对的改错；token 预算会在难题证明中途截断）；成本（推理 token 计费、延迟与 KV-cache/ serving 成本随 N 涨——决定部署的是经济学，不只是准确率）；算力最优分配（按题难度路由预算与方法，而非固定 N）。</dd>
+    <dt>关键工作</dt><dd><b>Snell et al.《Scaling LLM Test-Time Compute Optimally》</b>（arXiv:2408.03314）：算力最优的难度自适应策略比 best-of-N 高效 <span class="num">&gt;4 倍</span>；FLOPs 对齐下，小模型＋test-time compute 可胜约 <span class="num">14 倍</span>大的模型——<b>仅当</b>小模型已有非平凡成功率且 verifier 可靠时；最难的难度档/高推理负载下大模型通常仍胜。<b>Brown et al.《Large Language Monkeys》</b>（2024）：覆盖率随采样数在四个数量级上 log-linear 增长（MATH、CodeContests）。方法谱系：self-consistency 多数投票、ORM/PRM 选择的 best-of-N、PRM 引导的 beam/MCTS 搜索、budget forcing 与自适应思考预算。</dd>
+    <dt>与你论文的接口</dt><dd>你论文的测量本身就是一个 test-time compute 结果：oracle 理论在 12k 上限下的增益（+0.46）主要是<b>在预算内完成</b>（截断率 59% → 14%）；到 64k 上限，准确率增益缩到 +0.07 而 token 节省仍在——即<b>理论是一种省算力的装置，其价值应按 token 计价，而不只是按准确率点数</b>。（已实地核验）</dd>
+    <dt>你已覆盖</dt><dd>几乎全部：数据中心建模与 autoscaling 就是算力最优分配的生产版；token 预算经济学、截断、延迟/成本权衡、规模化 serving 推理模型都是你的日常工作。</dd>
+    <dt>还要补</dt><dd>verifier 引导搜索文献的细节（PRM beam search、推理步上的 MCTS、修订/自我纠正动力学与「LLM 不能自我纠错」类结果的边界）；推理 scaling 律的形式化（Snell 的兑换率方程、难度分档路由）；latent / 非语言推理方向（仍早期，多为 2025–26 预印本）。这里需要的新数学相对很少。</dd>
+  </dl>
+</article>
+
+<article class="subcard" data-p="highest">
+  <div class="top"><h3>7 · 2026 年末前沿方向</h3><span class="badge b-highest">最高（7c）/ 高（7a、7b）</span></div>
+  <p class="oneline">RLVP 的两个同名方向、过程/生成式验证、理论驱动数据——本页排名第 1–3 名都住在这里。</p>
+  <dl class="kv">
+    <dt>7a · RLVP-1</dt><dd><b>Reinforcement Learning from Verifiable Penalties</b>（Li &amp; Shi，arXiv:2607.07435，已实地核验）：纯结果 GRPO 有两盲——表达不了结果中性的约束（别反复呼叫无响应用户、遵守营业时间、先认证），且在全错 rollout 组上 advantage 塌成零、白白浪费。RLVP 在路径上加稠密、确定性、规则型的<b>惩罚</b>（错法便宜可检、对法不可检），稀疏结果奖励仍是唯一正信号，配合步级信用分配训练 GRPO；四条设计规则含避免「只罚不奖的 inaction trap」。头条指标是 pass^k / 可靠性而非 pass@1。对数学的类比：惩罚可验证的坏步（矛盾、非法操作、用未证引理、格式破坏检查器），而非只奖励最终答案——是从 agentic RL 通往证明步监督的桥。</dd>
+    <dt>7a · RLVP-2</dt><dd><b>Reinforcement Learning with Verifiable Physics</b>（Cai et al.，arXiv:2607.10474，已实地核验）：RLVR 的 verifier 通常是二值的（编译过/测试过），丢掉了科学正确性的分级结构。RLVP-Physics 用混合 verifier——硬可执行门 ＋ <b>连续</b>物理奖励（函数空间精度、PDE 残差一致性）——在 8 个 PDE 族（双曲、抛物、椭圆、不可压 Navier–Stokes）上做 GRPO 后训练，胜过预训练与纯 SFT 基线，零样本迁移到留出 PDE，且更小的后训练模型在分布内胜过 prompt 前沿模型。<b>这是全图与你「PDE 博士 ＋ RLVR 后训练」组合最直接对口的方向</b>，且可推广：任何带连续残差/能量/误差泛函的领域（PDE、数值分析、概率——如分布距离、鞅/生成元残差）都能提供二值数学 verifier 给不了的稠密可验证奖励。待补：连续奖励塑形及其 hacking 模式（如压低残差却违反边界条件）。<span class="hedge">注意：两个 RLVP 是同名不同篇，写作中必须以全名 ＋ arXiv 号引用。</span></dd>
+    <dt>7b · 过程/生成式验证</dt><dd>判别式 PRM 需要数十万步级标签、仍会误判流畅的错步；让 verifier 自己<b>推理</b>（生成验证 CoT）可以更省数据、还能 scale 自身算力，但也可能过度自信、且作 RL 奖励时可被 hack。<b>ThinkPRM</b>（Khalifa et al.，arXiv:2504.16828）：生成式 PRM 写出标注每一步的验证 CoT，只用 PRM800K 标签的 <span class="num">1%（约 8k）</span>训练，却在 ProcessBench、MATH-500、AIME'24 的 best-of-N 与奖励引导搜索上胜过 LLM-as-judge 与判别式 verifier，并在 GPQA-Diamond 上比全量 PRM800K 判别式 verifier 高 8%（OOD）。GenPRM（arXiv:2504.00891）：每步显式 CoT ＋ 代码验证，7B 胜 72B 判别式 PRM（ProcessBench，二次来源综述）。VersaPRM（ICML 2025）：首个多域 PRM。PRIME / TANGO：策略与 verifier 协同进化。</dd>
+    <dt>7c · 理论驱动数据</dt><dd>见下方专框——这是排名第 1 的方向。</dd>
+  </dl>
+  <div class="card" style="background:var(--surface2);margin-bottom:0">
+    <h3>7c 专框：理论驱动数据——你论文（arXiv:2611.34751）的直接续集</h3>
+    <p><b>已核验的核心结果</b>（arXiv 摘要与调研笔记）：长度匹配协议下，Qwen3-14B 在 pattern waiting-time 任务上，oracle 理论把 pass@1 从 <span class="num">0.37 拉到 0.83</span>、正确解答的中位 token 从 10.2k 降到 6.3k；等长的 worked examples 没有这种帮助。增益随求解器/预算变强而缩（+0.46、+0.26、+0.07），长预算下增益几乎全部来自「在预算内完成」，且完成解答的正确率在各条件均为 98–100%。在自造概率问题族里植入未发表定理以分离「归纳」与「召回」：强开源模型（先做代码探索）在一个族上恢复 oracle 增益的 <span class="num">60%</span>、第二个族 48%、第三个族约 0%（形式对了、缺可计算性条件）；合并多份归纳笔记在经典族上达 <span class="num">61%</span>，胜过最佳单份笔记的 47%。恢复率定义 R = (acc_induced − acc_no-theory) / (acc_oracle − acc_no-theory)。</p>
+    <p><b>核心开放问题</b>：归纳（模型能否从例子恢复理论、且能证明是归纳而非召回）；合并（碎片如何拼成可用理论）；生成（一旦有了理论，能否<b>由理论生成</b>难度可校准的新题、答案由理论本身计算、正确性由构造保证）；价值测量（理论值多少——准确率与 token 双口径——随求解器强度与预算如何变，何时值得在推理时归纳 vs 检索 vs 从零推理）。</p>
+    <p><b>下一步的硬化方向</b>：把理论写成 Lean 陈述，让「归纳出的理论」可被内核检查（把归纳主张从自然语言断言升级为机器可检）；程序化问题族生成器（参数、难度旋钮、答案 oracle）。Gemini 的红队提醒：一旦用 RLVR 端到端优化「理论归纳器」以最大化 solver 表现，模型极易学会生成夹带答案提示或过度特化的<b>伪理论</b>——需要预先设计理论压缩性与泛化性的独立验证指标（如在未见问题族上的迁移增益）。</p>
+  </div>
+</article>
+
+<article class="subcard" data-p="med">
+  <div class="top"><h3>8 · 数学发现与工具集成推理</h3><span class="badge b-med">中 · 伺机</span></div>
+  <p class="oneline">LLM ＋ 搜索、代码执行与符号引擎，目标是找到<b>新东西</b>——构造、更好的界、反例——而不是解一道给定的题。</p>
+  <dl class="kv">
+    <dt>核心问题</dt><dd>新颖性的验证（声称的构造必须被程序、证明或专家检查——2025–26 出现了大量检查参差的声称）；搜索空间（LLM 引导的程序搜索 vs 证明搜索 vs 人机协作）；信用与信任（没人读过的证明还不是知识；形式检查确认的是形式陈述，不等于形式陈述就是那个猜想）。</dd>
+    <dt>关键工作</dt><dd><b>FunSearch</b>（DeepMind，2023-12）：LLM ＋ 进化程序搜索，得到 cap set 新下界，计算机验证。<b>AlphaEvolve</b>（2025-05）：4×4 矩阵乘法用 48 次标量乘法（原 49 次），改进 11 个 kissing number 的界。<b>AlphaGeometry</b>（<i>Nature</i> 2024）：30 道 IMO 几何题解 25 道，LLM 提构造 ＋ 符号演绎引擎证明。Equational Theories Project / Tao 的 PFR：Lean 中的大规模人机形式协作。FrontierMath: Open Problems 与 FrontierMath: Erdős（2026-09 上线）：把开放问题做成基准，Erdős 答案须以 Lean 证明。Gemini 补充的神经-符号线：ToRA / PAL / PoT（代码交错推理）、SymPy/Mathematica/SageMath 与 Z3 等 CAS/SMT 工具调用——你覆盖约 60%，待补重点是工具集成 RL 的多轮交互训练（执行报错、超时、工具输出的上下文管理）。</dd>
+    <dt>你已覆盖</dt><dd>概率与 PDE 作为发现域：概率方法做极值组合、带可计算残差的 PDE/数值猜想——都是 AlphaEvolve 式的理想目标，因为构造可以用跑代码来检。</dd>
+    <dt>还要补</dt><dd>程序搜索 / 进化方法；Lean 形式化作为声称结果的验证后盾。</dd>
+  </dl>
+  <details><summary>⚠ 2026 年开放问题声称：引用警告</summary>
+  <p>截至 2026 年 11 月的清单报告 AI 参与解决了若干命名问题（unit-distance 否证、cycle double cover、Jacobian 猜想反例、Fermat 大定理形式化、一个 Riemann 猜想的 Lean 证明声称、一个 Navier–Stokes 千禧年问题声称）。其中多条<b>带有明确 caveat</b>：机器检查已接受，但尚无独立专家通读证明，或尚无专家核验声称。<b>在核对一手来源及其验证状态之前，不要把其中任何一条当作已确立的数学来引用。</b>同理，Seed-Prover 的 IMO 2025 金牌声称（miniF2F 99.6%）在本轮调研中只有二次来源，未予采信。</p></details>
+</article>
+
+<h2><span class="no">§4</span>你问的：PDE 与概率，要不要捡、要多深？</h2>
+<div class="verdict">
+  <p><b>结论：要捡，但不是从头学——是「捡起来对接」。</b>这两块是你放了几年、却恰好最值钱的底子。三路来源在这点上完全一致，且给出了同一个补法。</p>
+</div>
+<div class="grid2">
+  <div class="card">
+    <h3>概率：更关键，性价比最高</h3>
+    <ul class="tight">
+      <li><b>RL 本身就是概率</b>：MDP、采样、收敛分析都是概率语言；过程奖励里「一步的质量 = 从这步出发到达正确答案的概率」（Math-Shepherd 的定义）就是条件期望。</li>
+      <li><b>扩散模型本质是 SDE</b>；你当年做的大偏差原理（LDP）、Dyson 布朗运动，正对着生成模型与随机过程这条线。</li>
+      <li><b>连续可验证奖励的新矿脉</b>：分布距离、鞅残差、生成元残差都可以做成稠密 verifier 信号（RLVP 思路在概率域的推广）——这是二值数学 verifier 给不了的。</li>
+      <li>你的论文已经证明这块在产出：planted 的概率问题族（pattern waiting times、Pólya 计数）就是靠概率品味造出来的无污染基准。</li>
+    </ul>
+    <p class="small"><b>补法</b>：不需要重读教材。把测度论概率、鞅、马氏链、随机微积分的核心结论恢复到「能熟练调用」的程度，重点对接三处：RL 的收敛与方差、扩散/SDE、以及用 Lean 的概率库亲手形式化几个小定理（见下）。</p>
+  </div>
+  <div class="card">
+    <h3>PDE：对接 AI4Science 与科学计算</h3>
+    <ul class="tight">
+      <li><b>RLVP-Physics 是现成的对接口</b>：8 个 PDE 族、PDE 残差作连续奖励——你的 KPP / 非局部色散背景（行波、反应扩散）直接能用，且你懂数值格式、边界处理、刚性这些「残差会被怎么钻空子」的地方。</li>
+      <li><b>Neural operator / PDE 求解</b>是 AI4Science 里排位靠前的切入点（此前方向调研把科学计算列为第一切入点），PDE 残差、能量泛函都是天然的 verifier。</li>
+      <li>风险点也在这里：连续奖励的 hacking 模式（压残差却违反边界条件、解在函数空间里「作弊」）需要 PDE 的真理解才能设计防御——这正是外行做不了、你能做的地方。</li>
+    </ul>
+    <p class="small"><b>补法</b>：恢复 Sobolev 空间、弱解、能量估计这套语言到能读 neural operator 与物理奖励论文的程度；不需要回到研究前沿的证明深度。数值 PDE（有限差分/元、时间推进、稳定性）值得比纯理论多花一点时间，因为 verifier 与残差都在数值层实现。</p>
+  </div>
+</div>
+<div class="card">
+  <h3>共同的补法（三路一致）：用 Lean 补，而不是用教材补</h3>
+  <p>Gemini 的原话判断：<b>Mathlib4 在分析、PDE、高级概率上的覆盖比代数、数论薄得多，正好是你的博士领域</b>——深度调研的结论相同（形式化应从 Mathlib 的分析/概率角落进入）。所以最高效的「捡起来」方式是：</p>
+  <ul class="tight">
+    <li>亲手用 Lean 4 写几个分析 / 概率小定理（比如把你论文里一个 planted 概率族的定理形式化），一遍同时补三样：Lean 栈、Mathlib 的分析/概率 API、把放下的测度与概率结论重新激活；</li>
+    <li>跑通 Lean 的并发验证（REPL 进程池、import 预加载缓存、超时控制）——这是你的 Infra 优势最容易变成壁垒的环节（Gemini 第 3–4 周建议）；</li>
+    <li>读《Mathematics in Lean》的 Topology、Measure Theory、Analysis 章节（Gemini 建议，直接对应博士领域、最快建立体感）。</li>
+  </ul>
+  <p class="small">不需要补的：不要为了 AI4Math 去重修一遍 PDE/概率的完整研究生课程，也不要试图补齐第二个博士的数学广度。自家深度已经够，缺的是「调用熟练度」与「形式化表达」这两层接口。</p>
+</div>
+
+<h2><span class="no">§5</span>缺口总账：已覆盖的别重学，缺口只有两类</h2>
+<div class="grid2">
+  <div class="card">
+    <h3>已覆盖（杠杆，别重学）</h3>
+    <div class="table-wrap"><table>
+      <tr><th>你已有的技能</th><th>落在 AI4Math 哪里</th></tr>
+      <tr><td>RLVR、GRPO、奖励设计、拒绝采样、SFT 冷启动</td><td>§3 核心训练回路；§1 Lean 作 RL 环境；§7a 两个 RLVP</td></tr>
+      <tr><td>Verifier 工程（答案检查器、格式奖励、测试 harness）</td><td>§3 reward hacking；§5 评测效度；§7b 生成式 verifier</td></tr>
+      <tr><td>合成数据生成 ＋ 规模化过滤</td><td>§4 整个子领域；§7c 理论条件生成</td></tr>
+      <tr><td>大规模 rollout / serving infra、autoscaling、成本建模</td><td>§6 算力最优分配与 token 经济学；§3 规模化 RL</td></tr>
+      <tr><td>Coding 数据 ＋ 工具集成推理</td><td>§8 代码作检查器；§4 TIR 式数据</td></tr>
+      <tr><td>实验设计（对照、配对比较、置信区间）</td><td>§5 污染筛查；§7c 长度匹配理论协议</td></tr>
+    </table></div>
+    <p class="small">任何建议你「去学 RL」的顾问都看错了你的背景：要学的是数学基底与它的 verifier，不是通用 ML。</p>
+  </div>
+  <div class="card">
+    <h3>缺口一：纯数学——是广度，不是深度</h3>
+    <ul class="tight">
+      <li>缺的是奥数正典：数论、组合、抽象代数、欧氏几何、不等式——它们主导 miniF2F、PutnamBench、IMO 与多数非形式基准。若直接在这些基准上工作，影响最大；在 §7c / RLVP-Physics 里你能<b>自选数学域</b>，影响最小。</li>
+      <li>还缺「研究级数学作为基准域」的策展能力：知道哪些分析/PDE/概率结果同时满足 (a) 对模型难、(b) 可检、(c) 不在训练数据里。这靠做学会（你的论文已经在为 pattern waiting times 做这件事）。</li>
+      <li><b>便宜补法</b>：以读者/评判者身份刷基准题集（给 miniF2F/PutnamBench 在自家领域之外的模型解答打分）；找一位代数/组合的合作者共同设计题目；只挑一个非主场领域（如初等数论或枚举组合）学到奥数水平。不要试图补第二个博士的广度。</li>
+    </ul>
+    <h3 style="margin-top:18px">缺口二：AI 方法——是具体技术，不是通用 ML</h3>
+    <ul class="tight">
+      <li><b>形式化 literacy（§1）</b>：最大的单项新技能，按「周到月」计的手-on 投入（形式化一个你已知的结论），光读不够。</li>
+      <li><b>过程监督（§3、§7b）</b>：PRM 数据构造（人工 vs MCTS vs 生成式）、聚合方式、PRM 作奖励的失效模式、生成式 verifier 的配方。</li>
+      <li><b>评测科学（§5）</b>：污染检测、证明评分 rubric、基准治理。</li>
+    </ul>
+  </div>
+</div>
+
+<h2><span class="no">§6</span>12 周行动计划（综合三路建议排定）</h2>
+<p class="sec-sub">骨架来自深度调研的「前三步」、Gemini 的 4–6 周路线与 ChatGPT 的 90 天计划（三者同构），扩展为 12 周以便与你「先验证组织条件」的节奏对齐。每一步都有可检的产出物，不以「读完」为完成标准。</p>
+<div class="timeline">
+  <div class="step"><h3>第 1–3 周 · Lean 最小闭环（补 P0 的地基）</h3>
+  <p>刷《Mathematics in Lean》的 Topology / Measure Theory / Analysis 章节；精读 DeepSeek-Prover-V2 与 Goedel-Prover-V2 报告中「子目标分解 × GRPO/Expert Iteration × Lean 0/1 奖励」的部分。<b>产出：把 arXiv:2611.34751 中一个 planted 概率族的定理在 Lean 里形式化并证完</b>——一举检验整个形式栈，且把「归纳出的理论」升级为内核可检的主张。</p></div>
+  <div class="step"><h3>第 4–6 周 · 形式化 Infra ＋ 自动形式化质控</h3>
+  <p>本地或集群跑通 Lean 4 REPL（如 Pantograph / kimina-lean-server），测高并发下进程池内存、import 预加载缓存与超时；读 FormalRx 与 ShadowBench，掌握「虚假对齐」样本的检测与过滤。<b>产出：一个可复用的 Lean-as-RL-env 基准测试 ＋ 一份自动形式化错误样本集。</b></p></div>
+  <div class="step"><h3>第 7–9 周 · 理论驱动数据引擎 ＋ verifier 审计</h3>
+  <p>为一个概率或 PDE 问题族建理论条件合成数据生成器（参数化题族 ＋ 难度旋钮 ＋ 答案 oracle），用长度匹配协议测它的 RLVR 价值；同时审计一个你在用的 verifier（差分 fuzzing、测 FPR/FNR、加固后复测）。<b>产出：生成器 ＋ 一组带 token 经济学口径的测量结果；一份可发表的 verifier 加固报告。</b>这是全计划里最便宜的高影响动作。</p></div>
+  <div class="step"><h3>第 10–12 周 · RLVP-Physics 原型 ＋ 写作</h3>
+  <p>选一个 PDE 族（如你熟悉的反应扩散/KPP 型问题），用「硬可执行门 ＋ 连续残差奖励」的混合 verifier 做一个小规模 GRPO 后训练原型，重点记录残差 hacking 的实例与防御；把前三步的结果整理成一篇短文或内部报告。<b>产出：原型 ＋ hacking 案例集 ＋ 写作草稿。</b>12 周末正好落在你定的硬复盘点上：用这四步的产出去检验「组织是否给算力、名分与合作者」。</p></div>
+</div>
+
+<h2><span class="no">§7</span>未核实 / 开放问题（引用前必看）</h2>
+<div class="card">
+  <ul class="tight">
+    <li><b>2026 年末的 FrontierMath / AIME / IMO 排行榜分数：本页不引用。</b>聚合页声称 FrontierMath Tier 4 高达 90–100%、并点名无法在一手来源（Epoch AI、实验室公告） corroborate 的模型；2026 年 3–6 月的来源则给出 Tier 1–3 约 40%、Tier 4 更低，且 v2 修正影响了 42% 的题目。引用时请查 Epoch AI 官方排行榜，并记录 tier、版本与 harness。</li>
+    <li><b>ChatGPT 回复的细节未逐一核实</b>：其提到的部分论文年份与细节（如个别工作的年份、FLean 等系统名）未逐一核对原文；凡与深度调研已核实的 arXiv 编号冲突处，以深度调研为准。ChatGPT 对话存档：chatgpt.com/c/6b0e6007-79a4-83e8-b20b-261bc119db70。</li>
+    <li><b>PutnamBench 规模</b>：不同来源报 640 / 658 / 672 条（逐年增长且跨语言计数口径不同），引用须带来源与日期。</li>
+    <li><b>Mathlib 规模</b>：2026 年 10–11 月各源在约 28–29.6 万定理、13.3–14.2 万定义之间，库每日增长，引用前查统计页。</li>
+    <li><b>单研究数字</b>：PROGRS、Spark、verifier fuzzing 的 FPR、若干 2026 生成式 verifier 增益均来自单篇论文/预印本、无独立复现，量级只作指示。</li>
+    <li><b>2026 开放问题声称</b>（Riemann 猜想 Lean 证明、Fermat 大定理形式化、Navier–Stokes 千禧年声称、unit-distance 否证等）：只有二次/公告来源且自带「尚未独立核查」的 caveat，按待核实处理（详见子领域 8 的展开）。</li>
+    <li><b>RLVP 缩写</b>：2026 年真实存在歧义（Verifiable Penalties, arXiv:2607.07435 vs Verifiable Physics, arXiv:2607.10474），本页两篇都覆盖；未发现第三种展开（如「verifiable process」）作为既定术语存在。</li>
+  </ul>
+</div>
+
+<h2><span class="no">§8</span>主要来源</h2>
+<div class="card">
+  <p class="small" style="margin-top:0">标「已实地核验」者为 2026-12-01 直接核对的 arXiv 摘要页；其余为 2026-11-30 – 12-01 的检索索引证据。</p>
+  <ul class="src">
+    <li>Gao &amp; Bi, <i>What Is a Theory Worth to an LLM Solver?</i> — <a href="https://arxiv.org/abs/2611.34751">arxiv.org/abs/2611.34751</a>（已实地核验）</li>
+    <li>Raiyan et al., <i>Artificial Intelligence for Mathematical Reasoning: An Integrated Survey</i> — <a href="https://arxiv.org/abs/2606.08728">arxiv.org/abs/2606.08728</a>（已实地核验）</li>
+    <li>Li &amp; Shi, <i>RLVP: Penalize the Path, Reward the Outcome</i> — <a href="https://arxiv.org/abs/2607.07435">arxiv.org/abs/2607.07435</a>（已实地核验）</li>
+    <li>Cai et al., <i>Reinforcement Learning with Verifiable Physics</i> — <a href="https://arxiv.org/abs/2607.10474">arxiv.org/abs/2607.10474</a>（已实地核验）</li>
+    <li>Hubert et al., <i>Olympiad-level formal mathematical reasoning with reinforcement learning</i>, Nature 2025 — <a href="https://www.nature.com/articles/s41586-025-09833-y.pdf">nature.com/articles/s41586-025-09833-y.pdf</a></li>
+    <li>Glazer et al., <i>FrontierMath</i>, arXiv:2411.04872 — <a href="https://arxiv.org/html/2411.04872v6">arxiv.org/html/2411.04872v6</a></li>
+    <li>DeepSeek-AI, <i>DeepSeek-R1</i>, arXiv:2501.12948 — <a href="https://ar5iv.labs.arxiv.org/html/2501.12948">ar5iv.labs.arxiv.org/html/2501.12948</a></li>
+    <li>Snell et al., <i>Scaling LLM Test-Time Compute Optimally</i>, arXiv:2408.03314 — <a href="https://arxiv.org/html/2408.03314v1">arxiv.org/html/2408.03314v1</a></li>
+    <li>Lightman et al., <i>Let's Verify Step by Step</i>, arXiv:2305.20050；Wang et al., <i>Math-Shepherd</i> — <a href="https://arxiv.org/abs/2312.08935">arxiv.org/abs/2312.08935</a></li>
+    <li>Khalifa et al., <i>ThinkPRM</i>, arXiv:2504.16828 — <a href="https://arxiv.org/html/2504.16828v4">arxiv.org/html/2504.16828v4</a></li>
+    <li>Weng et al., <i>Autoformalization in the Era of LLMs: A Survey</i>, arXiv:2505.23486 — <a href="https://arxiv.org/html/2505.23486v1">arxiv.org/html/2505.23486v1</a></li>
+    <li><i>From Solvers to Research: LLM-Driven Formal Mathematics</i>, arXiv:2607.07779 — <a href="https://arxiv.org/html/2607.07779">arxiv.org/html/2607.07779</a></li>
+    <li>Toshniwal et al., <i>OpenMathInstruct-2</i>, ICLR 2025 — <a href="https://proceedings.iclr.cc/paper_files/paper/2025/file/302ce0673c00aee2cf84bb43d0117553-Paper-Conference.pdf">proceedings.iclr.cc（OpenMathInstruct-2）</a></li>
+    <li>Yu et al., <i>MetaMath</i>, arXiv:2309.12284 — <a href="https://arxiv.org/html/2309.12284v1">arxiv.org/html/2309.12284v1</a></li>
+    <li>Ong Jun Leang et al., <i>Theorem Prover as a Judge</i>, arXiv:2502.13137 — <a href="https://arxiv.org/abs/2502.13137v2">arxiv.org/abs/2502.13137v2</a></li>
+    <li>Ray, <i>Before the Model Learns the Bug: Fuzzing RLVR Verifiers</i>, arXiv:2606.01066；<i>From Accuracy to Robustness</i>（EMNLP 2026）— <a href="https://aclanthology.org/2026.emnlp-main.255.pdf">aclanthology.org/2026.emnlp-main.255.pdf</a></li>
+    <li>污染系统综述（GEM 2026）— <a href="https://aclanthology.org/2026.gem-main.50.pdf">aclanthology.org/2026.gem-main.50.pdf</a></li>
+    <li>统一评测综述（ICML 2026 AI for Math Workshop）— <a href="https://lacuna.tiptreesystems.com/pdf/art_1dade26821c3fd31804180325ce9e26c">lacuna.tiptreesystems.com（统一评测综述 PDF）</a></li>
+    <li>Hugging Face, <i>Open R1: Update #2</i>（OpenR1-Math-220k）— <a href="https://huggingface.co/blog/open-r1/update-2">huggingface.co/blog/open-r1/update-2</a></li>
+    <li>Gemini 回包（2026-11-30 21:48 PT）：6 子领域划分、P0–P3 优先级、4–6 周路线与红队意见，已在正文逐处标注；其对话链接为 gemini.google.com/app/04bd2fa8ac13a83e（应用内链接，未作公开来源引用）。</li>
+    <li>ChatGPT 回包（2026-11-30 21:52 PT）：8 子领域划分（A–H）、覆盖度估计、P0/P1/P2 清单、90 天计划与三个长期方向，见 ChatGPT 专节；对话存档 — <a href="https://chatgpt.com/c/6b0e6007-79a4-83e8-b20b-261bc119db70">chatgpt.com/c/6b0e6007-79a4-83e8-b20b-261bc119db70</a>（应用内链接，未作公开来源引用）。</li>
+  </ul>
+</div>
+
+<footer>
+  <p>本页为 2026 年 12 月 1 日的调研快照：深度调研报告 × Gemini 回包 × ChatGPT 回包三路交叉，一致与分歧均已标注。带「约」「~」与区间形式的数字均为来源间口径差异的如实保留；单篇预印本的量级只作指示。页面内容随领域进展会过期，引用关键数字前请回查一手来源。</p>
+</footer>
+
+</div>
+<script>
+(function(){
+  var btns=document.querySelectorAll('.filters button');
+  var cards=document.querySelectorAll('.subcard');
+  btns.forEach(function(b){
+    b.addEventListener('click',function(){
+      btns.forEach(function(x){x.setAttribute('aria-pressed','false');});
+      b.setAttribute('aria-pressed','true');
+      var f=b.getAttribute('data-f');
+      cards.forEach(function(c){
+        c.style.display=(f==='all'||c.getAttribute('data-p')===f)?'':'none';
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>
