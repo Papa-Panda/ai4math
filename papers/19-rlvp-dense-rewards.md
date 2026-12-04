@@ -1,0 +1,26 @@
+# 19 · RLVP 连续 / 稠密可验证奖励
+
+> **Disambiguation — two different papers share the acronym RLVP.**
+> - **Cai et al. RLVP = Reinforcement Learning with *Verifiable Physics***, arXiv:2607.10474 — the anchor: continuous *physics* rewards (trajectory error + PDE residual) for PDE solver code.
+> - **Li & Shi RLVP = Reinforcement Learning from *Verifiable Penalties***, arXiv:2607.07435 — dense *process penalties* for agentic/math/code reasoning (below). Same acronym, same month, unrelated method and domain. Do not cite one for the other.
+
+## Papers
+
+- **Li & Shi — RLVP: Penalize the Path, Reward the Outcome** (the *other* RLVP): outcome-only RLVR ignores path constraints, and on all-fail groups the group-relative advantage is exactly zero. Fix: dense, rule-derived, penalty-only process signals at tool-call/action boundaries, plus obligation-fulfilment credits, keep the sparse outcome reward as the only task signal, train GRPO with step-aware credit assignment. Headline metric is pass^k / perfect^k (reliability), not pass@1. Reaches perfect^8 = 1.00 on held-out tasks, cuts TerminalBench violations ~6× at equal success, speeds convergence up to 3.6×. Code: https://github.com/19PINE-AI/rlvp — arXiv: [2607.07435](https://arxiv.org/abs/2607.07435)
+- **HERO — Hybrid Reinforcement: When Reward Is Sparse, It's Better to Be Dense** (FAIR at Meta；UW–Madison, ICLR 2026): stratified normalisation bounds the reward-model score *within* verifier-defined correctness groups (so a wrong answer can never outrank a right one), and variance-aware weighting emphasises challenging prompts. On hard-to-verify math tasks with Qwen-4B: 66.3 vs 54.6 (RM-only) and 57.1 (verifier-only). arXiv: [2510.07242](https://arxiv.org/abs/2510.07242)
+- **SCOPE-RL**: Adaptive Scaffolded RL adds prefix-decomposed verifiable rewards on answer-hidden sub-question chains before success, and Quality-Aware Process RL applies correctness-gated process-shape rewards after success. On Qwen3-8B improves accuracy up to 11.2 pp and cuts reasoning tokens up to 27.1%. Code: https://github.com/tokencraft-lab/SCOPE-RL — arXiv: [2607.11506](https://arxiv.org/abs/2607.11506)
+- **PROGRS**: process rewards used only as *relative preferences within outcome groups*, with outcome-conditioned centering plus a frozen quantile-regression PRM and a multi-scale coherence evaluator. MATH-500 Pass@1 69.7% → 74.9% and AMC 52.0% → 59.0% with fewer rollouts. arXiv: [2604.02341](https://arxiv.org/abs/2604.02341)
+- **Singh et al., *Are Dense Rewards Worth Their Tokens in GRPO?*** (cautionary counterpoint — read before adding density): preregistered, matched-compute study (1,668 runs, six models): a Monte-Carlo process reward that *leads* standard GRPO per optimizer update ends 14.3 pp *lower* at equal generated tokens and 7.8 pp lower at equal training time, because its continuations alone consume 91% of all generated tokens. None of four dense-reward variants beats outcome-only GRPO at matched compute. Code: https://github.com/vicky157/grpo-validation — arXiv: [2611.13560](https://arxiv.org/abs/2611.13560)
+- **Kim & Yun — Process-Verified RL for Theorem Proving via Lean** (KAIST, ICLR 2026): use the Lean proof assistant itself as a symbolic process oracle — parse a proof into tactics, let Lean mark locally sound steps and the earliest failing step, feed that dense signal into a GRPO-style objective via first-error propagation and first-token credit. Tactic-level supervision beats outcome-only baselines on MiniF2F and ProofNet. arXiv: [2606.20068](https://arxiv.org/abs/2606.20068)
+
+## What transfers to KPP
+
+- **Penalties inside the Cai verifier (Li & Shi):** verifiable KPP path violations are cheap to detect — u outside [0,1], NaN/blow-up, negative/wrong kernel mass (∫J ≠ 1), non-monotone front where monotonicity is known, CFL violation, ignoring the convolution (using local diffusion instead), hardcoding the reference front speed. Penalise each deterministically, credit fulfilment, keep trajectory + wave-speed accuracy as the outcome reward. Also adopt perfect^k: for a scientific solver, "8/8 rollouts both correct and compliant" is the right reliability bar.
+- **Blending rule (HERO):** normalise trajectory-error and residual rewards *within* the hard-gate groups so a solver that merely looks smooth cannot outrank one that is actually accurate.
+- **Before/after-success split (SCOPE-RL):** scaffold the KPP task into verifiable sub-targets (kernel construction → convolution → stepper → front tracker) before success；correctness-gated shape rewards after success.
+- **Guardrail (Singh et al.):** dense signals that are *cheap and deterministic* (residual on a coarse grid, kernel-mass check, front-position check — all computed from one execution, no extra rollouts) are essentially free and survive this critique；dense signals needing extra sampled continuations do not, unless budgeted explicitly. Evaluate every reward variant at matched tokens *and* wall-clock, not per update.
+- **First-error propagation (Kim & Yun):** the first time step / grid point where the residual or bounds fail is the analogue of Lean's first failing tactic — propagate a penalty from that point onward rather than averaging error over the whole trajectory.
+
+## Sources
+
+RLVP report §2. All arXiv IDs verified against arXiv abstract pages in that report.
