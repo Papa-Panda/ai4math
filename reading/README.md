@@ -1,4 +1,4 @@
-# AI4Math 每日论文阅读（30 篇）
+# AI4Math 每日论文阅读（31 篇）
 
 类似 ai-data 的论文阅读系列：一天一篇，NOTES.md 含大纲、mermaid 流程图、思考题 3 问，问答补充紧跟思考题节。
 
@@ -49,6 +49,10 @@
 - [Day 28](day-28-reward-overoptimization/NOTES.md) — *Scaling Laws for Reward Model Overoptimization*，Gao et al.，2023，ICML，arXiv:2210.10760
 - [Day 29](day-29-rlvr-reasoning-boundary/NOTES.md) — *Does Reinforcement Learning Really Incentivize Reasoning Capacity in LLMs Beyond the Base Model?*，Yue et al.，2025，NeurIPS，arXiv:2504.13837
 - [Day 30](day-30-spurious-rewards/NOTES.md) — *Spurious Rewards: Rethinking Training Signals in RLVR*，Shao et al.，2025，arXiv:2506.10947
+
+## 桥接增补（③ × ④）
+
+- [Day 31](day-31-process-verified-rl-lean/NOTES.md) — *Process-Verified Reinforcement Learning for Theorem Proving via Lean*，Kim & Yun，2026，arXiv:2606.20068（桥接 ③ Lean 形式化证明与 ④ 验证器，2026-12-11 增补）
 
 ## 备选
 
